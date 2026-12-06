@@ -205,9 +205,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .aw { padding-top: clamp(80px, 8vw, 140px); }
 .aw__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 16px; }
 .aw__i { display: block; min-width: 0; }
-.aw__i .fw__m { aspect-ratio: 4 / 5; }
+.aw__i .fw__m { aspect-ratio: 4 / 3; }
+#awGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .wk { padding-bottom: 40px; }
-@media (max-width: 800px) { .fw__head { flex-wrap: wrap; } .fw__cnt { display: none; } .fw__i { width: 62vw; min-width: 0; } .aw__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; } .fw__t { font-size: 16px; } }
+@media (max-width: 800px) { .fw__head { flex-wrap: wrap; } .fw__cnt { display: none; } .fw__i { width: 62vw; min-width: 0; } .aw__grid, #awGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; } .fw__t { font-size: 16px; } }
 .projects { padding-top: clamp(80px, 8vw, 150px); }
 .projects h2, .others h2 { font-size: 5.97vw; }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 56px; }
@@ -692,7 +693,8 @@ html { overflow-x: clip; }
   <ul>
     <li><a href="#top"><span class="menu__n">01</span><span class="menu__l">Home</span></a></li>
     <li><a href="#projects"><span class="menu__n">02</span><span class="menu__l">Work</span></a></li>
-    <li><a href="#about"><span class="menu__n">03</span><span class="menu__l">About</span></a></li>
+    <li><a href="#works"><span class="menu__n">03</span><span class="menu__l">All Works</span></a></li>
+    <li><a href="#about"><span class="menu__n">04</span><span class="menu__l">About</span></a></li>
   </ul>
 </nav>
 
@@ -714,12 +716,12 @@ html { overflow-x: clip; }
 
   <section class="projects fw" id="projects">
     <div class="fw__head"><h2 class="fw__h">Featured Work</h2>
-      <div class="fw__ctl"><span class="fw__cnt" id="fwCnt"><b>01</b> / 08</span><button class="fw__btn" id="fwPrev" aria-label="이전">←</button><button class="fw__btn" id="fwNext" aria-label="다음">→</button><a class="fw__all" href="#works">View all</a></div></div>
+      <div class="fw__ctl"><span class="fw__cnt" id="fwCnt"><b>01</b> / 09</span><button class="fw__btn" id="fwPrev" aria-label="이전">←</button><button class="fw__btn" id="fwNext" aria-label="다음">→</button><a class="fw__all" href="#works">View all</a></div></div>
     <div class="fw__track" id="fwTrack"></div>
     <div class="fw__bar" id="fwBar"></div>
   </section>
   <section class="aw" id="allworks">
-    <div class="fw__head"><h2 class="fw__h">All Works</h2><div class="fw__ctl"><a class="fw__all" href="#works">View all</a></div></div>
+    <div class="fw__head"><h2 class="fw__h">Clients</h2><div class="fw__ctl"><a class="fw__all" href="#works">All works</a></div></div>
     <div class="aw__grid" id="awGrid"></div>
   </section>
 
@@ -1224,17 +1226,20 @@ html { overflow-x: clip; }
     ["p", "gommoong-character-brand", 202112], ["p", "kucream", 202000], ["p", "canard-bebe", 201999], ["p", "holy-moly-pizza", 201998], ["p", "k-yokai-village", 201997]
   ].map(function (w) {
     if (w[0] === "k") { var k = K.filter(function (x) { return x.slug === w[1]; })[0]; if (!k) return null;
-      return { href: "#k-" + k.slug, t: k.brand + " " + k.name, s: k.period.split(" — ")[0].slice(0, 7) + " · " + k.brand, img: k.thumb || (k.insta ? k.insta[0] : (k.feeds ? k.feeds[0].insta[0] : k.kv && k.kv.img)), d: w[2] }; }
+      return { href: "#k-" + k.slug, t: k.brand + " " + k.name, s: (/^\d/.test(k.period) ? k.period.split(" — ")[0].slice(0, 7) : "Freelance") + " · " + k.brand, img: k.thumb || (k.insta ? k.insta[0] : (k.feeds ? k.feeds[0].insta[0] : k.kv && k.kv.img)), d: w[2] }; }
     var q = P.filter(function (x) { return x.slug === w[1]; })[0]; if (!q) return null;
     var cl = clientOf(q);
     return { href: "#p-" + q.slug, t: q.name, s: (cl && cl.slug !== "personal-projects" ? cl.name : "Personal Project") + " · " + q.tags[q.tags.length - 1], img: q.sq || q.thumb, d: w[2] };
   }).filter(Boolean).sort(function (a, b) { return b.d - a.d; });
   function awHTML(w) { return '<a class="aw__i" href="' + w.href + '"><div class="fw__m">' + mediaHTML(w.img, w.t) + '</div><span class="fw__t">' + w.t + '</span><span class="fw__s">' + w.s + "</span></a>"; }
-  $("#fwTrack").innerHTML = C.map(fwHTML).join("");
-  $("#awGrid").innerHTML = WORKS.slice(0, 9).map(awHTML).join("");
+  var FEAT = ["#k-gogodive-ig-planning", "#k-suncloud-cicasome", "#k-millimom-milli-mas", "#k-millimom-black-milli-day", "#k-therea-holiday-week", "#k-lavikit-ad-creative", "#k-laserin-black-friday", "#k-ksox-catalog", "#p-lotte-christmas-welcome-card"]
+    .map(function (h) { return WORKS.filter(function (w) { return w.href === h; })[0]; }).filter(Boolean);
+  function featHTML(w) { return '<a class="fw__i" href="' + w.href + '"><div class="fw__m">' + mediaHTML(w.img, w.t) + '</div><span class="fw__t">' + w.t + '</span><span class="fw__s">' + w.s + "</span></a>"; }
+  $("#fwTrack").innerHTML = FEAT.map(featHTML).join("");
+  $("#awGrid").innerHTML = C.map(fwHTML).join("").replace(/fw__i/g, "aw__i");
   (function () {
-    var tr = $("#fwTrack"), n = C.length, bar = $("#fwBar"), cnt = $("#fwCnt"), pv = $("#fwPrev"), nx = $("#fwNext");
-    bar.innerHTML = C.map(function (x, i) { return "<i" + (i ? "" : ' class="on"') + "></i>"; }).join("");
+    var tr = $("#fwTrack"), n = FEAT.length, bar = $("#fwBar"), cnt = $("#fwCnt"), pv = $("#fwPrev"), nx = $("#fwNext");
+    bar.innerHTML = FEAT.map(function (x, i) { return "<i" + (i ? "" : ' class="on"') + "></i>"; }).join("");
     function step() { var it = tr.querySelector(".fw__i"); return it ? it.getBoundingClientRect().width + 16 : 300; }
     function upd() { var i = Math.min(n - 1, Math.round(tr.scrollLeft / step())), end = tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 4; if (end) i = n - 1;
       cnt.innerHTML = "<b>" + String(i + 1).padStart(2, "0") + "</b> / " + String(n).padStart(2, "0");
@@ -1244,7 +1249,7 @@ html { overflow-x: clip; }
     tr.addEventListener("scroll", upd, { passive: true }); window.addEventListener("resize", upd); upd();
   })();
   function renderWorks() {
-    $("#viewDetail").innerHTML = '<section class="detail-head"><a class="crumb" href="#allworks">← Home</a><h1 class="display">All Works</h1></section>' +
+    $("#viewDetail").innerHTML = '<section class="detail-head"><a class="crumb" href="#projects">← Home</a><h1 class="display">All Works</h1></section>' +
       '<section class="aw wk" style="padding-top:24px"><div class="aw__grid">' + WORKS.map(awHTML).join("") + "</div></section>" + contactHTML();
   }
 
