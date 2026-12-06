@@ -1232,7 +1232,7 @@ html { overflow-x: clip; }
     return { href: "#p-" + q.slug, t: q.name, s: (cl && cl.slug !== "personal-projects" ? cl.name : "Personal Project") + " · " + q.tags[q.tags.length - 1], img: q.sq || q.thumb, d: w[2] };
   }).filter(Boolean).sort(function (a, b) { return b.d - a.d; });
   function awHTML(w) { return '<a class="aw__i" href="' + w.href + '"><div class="fw__m">' + mediaHTML(w.img, w.t) + '</div><span class="fw__t">' + w.t + '</span><span class="fw__s">' + w.s + "</span></a>"; }
-  var FEAT = ["#k-gogodive-ig-planning", "#k-suncloud-cicasome", "#k-millimom-milli-mas", "#k-millimom-black-milli-day", "#k-therea-holiday-week", "#k-lavikit-ad-creative", "#k-laserin-black-friday", "#k-ksox-catalog", "#p-lotte-christmas-welcome-card"]
+  var FEAT = ["#k-gogodive-ig-planning", "#k-laserin-black-friday", "#k-millimom-milli-mas", "#k-millimom-black-milli-day", "#k-suncloud-cicasome", "#k-therea-holiday-week", "#k-lavikit-ad-creative", "#k-ksox-catalog", "#p-lotte-christmas-welcome-card"]
     .map(function (h) { return WORKS.filter(function (w) { return w.href === h; })[0]; }).filter(Boolean);
   function featHTML(w) { return '<a class="fw__i" href="' + w.href + '"><div class="fw__m">' + mediaHTML(w.img, w.t) + '</div><span class="fw__t">' + w.t + '</span><span class="fw__s">' + w.s + "</span></a>"; }
   $("#fwTrack").innerHTML = FEAT.map(featHTML).join("");
