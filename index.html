@@ -166,6 +166,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .sqg__h { max-width: 1400px; margin: 80px auto 0; padding: 0 24px; } .sqg__h h3 { font-family: var(--serif, "Playfair Display", serif); font-weight: 500; font-size: clamp(32px, 3vw, 48px); margin: 0; }
 .sqg.tall { grid-template-columns: repeat(4, minmax(0, 1fr)); } .sqg.tall img { aspect-ratio: 722 / 1445; }
 @media (max-width: 800px) { .lv { grid-template-columns: 1fr; justify-items: center; } .lv__phone { width: 300px; height: 610px; } }
+.lv__scr video { display: block; width: 100%; }
+.sqg__p { color: var(--mute); margin: 10px 0 0; }
+.ons { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 14px; max-width: 1400px; margin: 28px auto 0; padding: 0 24px; align-items: start; }
+.ons figure { margin: 0; } .ons img, .ons video { width: 100%; display: block; border-radius: 8px; object-fit: cover; aspect-ratio: 3 / 4; }
+.ons figure:first-child img, .ons figure:first-child video { aspect-ratio: 568 / 320; }
+.ons figcaption { margin-top: 8px; font-size: 13px; color: var(--mute); }
+@media (max-width: 800px) { .ons { grid-template-columns: 1fr; } }
 .sqg { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; max-width: 1400px; margin: 40px auto 0; padding: 0 24px; }
 .sqg figure { margin: 0; } .sqg img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 8px; box-shadow: 0 18px 36px -26px rgba(0,0,0,.4); }
 @media (max-width: 800px) { .sqg { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
@@ -911,6 +918,12 @@ html { overflow-x: clip; }
       dpDesc: "정지 화면 기준 전체 구성입니다. 실제 페이지에서는 상단에 눈이 내리고, 특가 상품 배너가 자동으로 넘어갑니다.",
       dpRows: [["Type", "반응형 상세페이지"], ["Motion", "메인 눈 내림 · 상품 배너 슬라이드"]],
       sqgrid: ["images/tr-b1.jpg", "images/tr-b2.jpg", "images/tr-b3.jpg", "images/tr-b4.jpg", "images/tr-b5.jpg", "images/tr-b6.jpg", "images/tr-b7.jpg", "images/tr-b8.jpg"], sqTitle: "Product Banner" },
+    { slug: "suncloud-cicasome", client: "suncloud", brand: "JD × KIREI", name: "CICA-SOME 상세페이지", period: "2026", tone: "#E6F2DF", dot: "#1D5B41",
+      head: "JD × KIREI 시카좀 기초 라인 5종 상세페이지",
+      ov: "썬클라우드인터내셔널의 한일 콜라보 브랜드 JD × KIREI ‘CICA-SOME’ 기초 라인 5종(토너·세럼·크림·선크림·마스크팩) 상세페이지를 외주로 작업했습니다. 그린 톤과 시카 엑소좀 비주얼로 진정 콘셉트를 살리고, 성분 설계, 텍스처, 추천 대상, 사용법, 리뷰까지 한 흐름으로 구성했으며 GIF 모션으로 사용감을 보여줬습니다. 상세페이지를 보고 만족하셔서 이후 박람회 백월과 브로슈어까지 브랜드의 모든 디자인을 맡겨 주고 계십니다.",
+      thumb: "images/sc-th.jpg", del: ["Detail Page × 5", "GIF Motion", "Exhibition Backwall", "Brochure"],
+      stack: ["images/sc-line.jpg", "images/sc-hero.jpg", "images/sc-g4.mp4", "images/sc-collab.jpg", "images/sc-01.jpg", "images/sc-02.jpg", "images/sc-03.jpg", "images/sc-04.jpg", "images/sc-g1.mp4", "images/sc-rec.jpg", "images/sc-g2.mp4", "images/sc-g3.mp4", "images/sc-review.jpg"], stackTitle: "Detail Page", stackDesc: "토너 상세페이지 기준 전체 구성입니다. 폰 화면 안에서 스크롤해 보세요. 움직이는 부분은 실제 GIF 모션입니다.",
+      onsite: [{ src: "images/sc-booth.mp4", cap: "서울뷰티위크 부스" }, { src: "images/sc-kbee1.jpg", cap: "KBEE 2026 하노이 백월" }, { src: "images/sc-kbee2.jpg", cap: "KBEE 2026 브로슈어" }] },
     { slug: "gogodive-ig-planning", client: "gogodive", brand: "Gogo Dive", name: "주간 인스타그램 기획 콘텐츠", period: "2026.09 — Present", tone: "#E1EFF2", flowTone: "#B9DCE6", dot: "#1F6F8B",
       head: "기획부터 디자인까지, 주간 인스타그램 콘텐츠",
       ov: "라세린, 시크릿스, 딥바이브, 인투더블루 네 브랜드의 인스타그램 피드를 매주 직접 기획하고 디자인하고 있습니다. 브랜드마다 이번 주차에 보여줄 제품을 정하고, 콘셉트와 기획의도, 장별 구성, 게시글 문구까지 함께 정리한 뒤 디자인 작업을 진행하고 있습니다.",
@@ -1085,6 +1098,14 @@ html { overflow-x: clip; }
       chapters: [{ name: "Love Live!", tone: "#FBE3EE", items: [] }],
       works: [], recipe: 2, pal: ["#E2508E", "#FBE3EE", "#8E5BB5", "#2B1B2E"], word: "Love Live!",
       ov: "러브라이브! 시리즈 15주년 기념 서울 전시회의 상세페이지를 외주로 작업했습니다. 전시 포스터와 콘셉트에 최대한 맞추어 디자인했습니다." },
+    { slug: "suncloud", tabs: true, name: "Suncloud International", period: "Freelance — Ongoing", status: "Ongoing", role: "Detail Page · Exhibition Design",
+      head: "썬클라우드인터내셔널 JD × KIREI", flowTone: "#C9E2BC",
+      flow: ["images/sc-th.jpg", "images/sc-line.jpg", "images/sc-03.jpg", "images/sc-kbee1.jpg", "images/sc-collab.jpg", "images/sc-rec.jpg", "images/sc-review.jpg"],
+      phone: [{ img: "images/sc-th.jpg", t: "CICA-SOME", s: "JD × KIREI · 상세페이지" }, { img: "images/sc-line.jpg", t: "기초 라인 5종", s: "JD × KIREI · 상세페이지" }, { img: "images/sc-kbee1.jpg", t: "KBEE 2026", s: "박람회 백월" }],
+      spec: [["Client", "Suncloud International"], ["Type", "Freelance"], ["Deliverables", "Detail Page · Exhibition Backwall · Brochure"], ["Tools", "Photoshop · Illustrator"], ["Period", "Ongoing"]],
+      chapters: [{ name: "Suncloud", tone: "#E6F2DF", items: [] }],
+      works: [], recipe: 2, pal: ["#1D5B41", "#E6F2DF", "#B9D88A", "#1E1E1E"], word: "Suncloud",
+      ov: "JD × KIREI 시카좀 기초 라인 5종 상세페이지를 외주로 작업했습니다. 결과물에 만족하셔서 이후 박람회 백월과 브로슈어 등 브랜드의 모든 디자인을 맡겨 주고 계십니다." },
     { slug: "therea", tabs: true, name: "Therea", period: "One-off Project", status: "", role: "Responsive Detail Page Design",
       head: "테레아 연말 특가 반응형 상세페이지", flowTone: "#D3DCC0",
       flow: ["images/tr-th.jpg", "images/tr-b1.jpg", "images/tr-b2.jpg", "images/tr-b3.jpg", "images/tr-b4.jpg", "images/tr-b7.jpg", "images/tr-b8.jpg"],
@@ -1119,7 +1140,7 @@ html { overflow-x: clip; }
       works: ["gommoong-character-brand", "kucream", "canard-bebe", "holy-moly-pizza", "k-yokai-village"], recipe: 2, pal: ["#E8DCC8", "#C0392B", "#2E4A7A", "#1E1E1E"], word: "Personal", use: "gommoong-character-brand",
       ov: "클라이언트 업무 밖에서 직접 기획하고 만든 캐릭터 브랜드와 브랜딩·패키지 작업을 모았습니다." }
   ];
-  var CARD = { "therea": "images/tr-th.jpg", "lavikit": "images/lv-1.jpg", "lovelive": "images/ll-th.jpg", "lotte-hotels": "images/lt-card.jpg", "ksox": "images/ks-card.jpg", "millimom": "images/mm-card.jpg", "gogodive": "images/gg-card.jpg", "atflee": "images/af-card.jpg" };
+  var CARD = { "suncloud": "images/sc-th.jpg", "therea": "images/tr-th.jpg", "lavikit": "images/lv-1.jpg", "lovelive": "images/ll-th.jpg", "lotte-hotels": "images/lt-card.jpg", "ksox": "images/ks-card.jpg", "millimom": "images/mm-card.jpg", "gogodive": "images/gg-card.jpg", "atflee": "images/af-card.jpg" };
   C.forEach(function (c, k) {
     c.k = k;
     var u = c.use && P.filter(function (x) { return x.slug === c.use; })[0];
@@ -1138,6 +1159,7 @@ html { overflow-x: clip; }
       "ksox": { imgs: (c.flow || []), ph: c.phone || [] },
       "millimom": { imgs: [MM_HERO].concat(phOf(c, 5)), ph: [{ img: MM_AD1, t: "Ad Creative", s: "Millimom · 광고소재" }] },
       "gogodive": { imgs: (c.flow || []), ph: c.phone || [] },
+      "suncloud": { imgs: (c.flow || []), ph: c.phone || [] },
       "therea": { imgs: (c.flow || []), ph: c.phone || [] },
       "lovelive": { imgs: (c.flow || []), ph: c.phone || [] },
       "lavikit": { imgs: (c.flow || []), ph: c.phone || [] },
@@ -1176,7 +1198,7 @@ html { overflow-x: clip; }
   }
 
   /* ---------- 홈 채우기 ---------- */
-  var FT = { "gogodive": LBF.ig[0], "millimom": "images/mm-dec-th.jpg", "ksox": "images/ks-exp1.jpg", "atflee": AF.ig, "lotte-hotels": "images/t-l7sq.jpg", "wanini-musical": "images/wn-poster.jpg", "roveton": "images/rv-hero.jpg", "personal-projects": "images/h-gommoong.jpg", "lavikit": "images/lv-1.jpg", "lovelive": "images/ll-th.jpg", "therea": "images/tr-th.jpg" };
+  var FT = { "gogodive": LBF.ig[0], "millimom": "images/mm-dec-th.jpg", "ksox": "images/ks-exp1.jpg", "atflee": AF.ig, "lotte-hotels": "images/t-l7sq.jpg", "wanini-musical": "images/wn-poster.jpg", "roveton": "images/rv-hero.jpg", "personal-projects": "images/h-gommoong.jpg", "lavikit": "images/lv-1.jpg", "lovelive": "images/ll-th.jpg", "therea": "images/tr-th.jpg", "suncloud": "images/sc-th.jpg" };
   function fwHTML(c) {
     return '<a class="fw__i" href="' + (c.project ? "#p-" + c.project : "#c-" + c.slug) + '"><div class="fw__m"><img loading="lazy" alt="' + c.name + '" src="' + (FT[c.slug] || c.img) + '"></div><span class="fw__t">' + c.name + '</span><span class="fw__s">' + c.period + " · " + c.role + "</span></a>";
   }
@@ -1184,7 +1206,7 @@ html { overflow-x: clip; }
   var WORKS = [
     ["k", "millimom-milli-mas", 202612.3], ["k", "gogodive-ig-planning", 202612.2], ["k", "ksox-instagram", 202612.1],
     ["k", "lavikit-ad-creative", 202611.3], ["k", "laserin-black-friday", 202611.23], ["k", "secrets-black-friday", 202611.16], ["k", "laserin-serinity", 202611.09], ["k", "millimom-black-milli-day", 202611.08],
-    ["k", "laserin-swim-week", 202610.27], ["k", "lovelive-exhibition", 202610.5], ["k", "ksox-catalog", 202610], ["k", "millimom-ad-creative", 202606], ["k", "ksox-detail", 202605],
+    ["k", "laserin-swim-week", 202610.27], ["k", "lovelive-exhibition", 202610.5], ["k", "suncloud-cicasome", 202610.4], ["k", "ksox-catalog", 202610], ["k", "millimom-ad-creative", 202606], ["k", "ksox-detail", 202605],
     ["p", "roveton-bi-guidebook", 202603], ["p", "blue-lion-wanini-musical", 202601], ["k", "ksox-stocking-package", 202504], ["k", "atflee-lucky-festa", 202503],
     ["p", "l7-myeongdong-retro-poster", 202502], ["k", "therea-holiday-week", 202512], ["k", "atflee-wally-edition", 202412],
     ["p", "gommoong-character-brand", 202112], ["p", "kucream", 202000], ["p", "canard-bebe", 201999], ["p", "holy-moly-pizza", 201998], ["p", "k-yokai-village", 201997]
@@ -1503,6 +1525,8 @@ html { overflow-x: clip; }
       (k.banner && k.banner.mo ? '<div class="tp__col"><div class="phone tp__ph" style="--sar:' + (k.banner.mw || 600) + " / " + (k.banner.mh || 1000) + '"><div class="phone__s"><img alt="모바일 배너" src="' + k.banner.mo + '">' + (pop.length ? '<div class="dim"></div><div class="pop' + (pop.length > 2 ? " cyc" : "") + '">' + (pop.length > 2 ? pop.map(function (src, i) { return '<img alt="팝업 ' + (i + 1) + '"' + (i ? "" : ' class="on"') + ' src="' + src + '">'; }).join("") : '<img alt="팝업" src="' + pop[pop.length - 1] + '">') + "</div>" : "") + '</div></div><span class="tp__cap">Mobile' + (pop.length ? " · Popup" : "") + "</span></div>" : "") +
       (ev ? '<div class="tp__col"><div class="tp__ev' + (ev.h / ev.w > 2 ? " scroll" : "") + '" style="aspect-ratio:' + (ev.h / ev.w > 2 ? "0.56" : ev.w + " / " + ev.h) + '"><img alt="이벤트 페이지" src="' + ev.img + '"></div><span class="tp__cap">Event Page</span></div>' : "") + "</div>";
     if (k.live) h += liveHTML(k);
+    if (k.stack) h += '<section class="lv"><div class="lv__txt"><div class="chap__no"><em style="--dot:' + k.dot + '">상세페이지</em><span>' + k.stack.length + ' sections</span></div><h3 class="rvt">' + k.stackTitle + '</h3><p class="rvt">' + k.stackDesc + '</p></div><div class="lv__phone"><div class="lv__scr">' + k.stack.map(function (x) { return mediaHTML(x); }).join("") + "</div></div></section>";
+    if (k.onsite) h += '<div class="sqg__h"><h3 class="rvt">Client Feedback</h3><p class="rvt sqg__p">상세페이지 작업 이후 박람회 백월·브로슈어까지 맡겨 주셨고, 고객사에서 현장 사진을 보내 주셨습니다.</p></div><section class="ons">' + k.onsite.map(function (o) { return '<figure class="rvt">' + mediaHTML(o.src, o.cap) + "<figcaption>" + o.cap + "</figcaption></figure>"; }).join("") + "</section>";
     if (k.details) {
       var d0 = k.details[0];
       h += dpHTML({ name: "Detail Page", desc: (k.dpDesc || "제품 상세페이지입니다. 캐릭터 협업 포인트와 증정품, 제품 라인업까지 한 흐름으로 구성했습니다.") + (k.details.length > 1 ? '<span class="dpsw">' + k.details.map(function (d, i) { return '<button data-src="' + i + '"' + (i ? "" : ' class="on"') + ">" + d.name + "</button>"; }).join("") + "</span>" : ""), rows: k.dpRows || [["Size", d0.w + " × " + d0.h]], long: d0.img, lw: d0.w, lh: d0.h },
