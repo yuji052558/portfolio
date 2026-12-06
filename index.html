@@ -152,6 +152,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .is-loading .hero__trail, .is-loading .hero__bottom { opacity: 0; }
 
 /* ===== 프로젝트 ===== */
+.sqg { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; max-width: 1400px; margin: 40px auto 0; padding: 0 24px; }
+.sqg figure { margin: 0; } .sqg img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 8px; box-shadow: 0 18px 36px -26px rgba(0,0,0,.4); }
+@media (max-width: 800px) { .sqg { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+.pg { display: flex; flex-direction: column; gap: 20px; max-width: 1280px; margin: 40px auto 0; padding: 0 24px; }
+.pg figure { margin: 0; } .pg img { width: 100%; display: block; border-radius: 6px; box-shadow: 0 24px 48px -32px rgba(0,0,0,.35); }
+.pg figure.port { max-width: 620px; margin: 0 auto; width: 100%; }
 .fw__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 28px; }
 .fw__h { font-family: var(--serif, "Playfair Display", serif); font-weight: 500; font-size: clamp(36px, 3.6vw, 60px); letter-spacing: -0.03em; line-height: 1; margin: 0; }
 .fw__ctl { display: flex; align-items: center; gap: 10px; flex: none; }
@@ -870,6 +876,18 @@ html { overflow-x: clip; }
   var SR = ["images/sr-ig1.jpg", "images/sr-ig2.jpg", "images/sr-ig3.jpg", "images/sr-ig4.jpg", "images/sr-ig5.jpg"];
   /* 캠페인(클라이언트 안의 개별 작업) — 배너·팝업·이벤트페이지·인스타 순서로 보여줌 */
   var K = [
+    { slug: "lavikit-ad-creative", client: "lavikit", brand: "Lavikit", name: "쏙터블 광고소재", period: "Freelance — Ongoing", tone: "#E3EEFC", dot: "#1E63E9",
+      head: "라비킷 쏙터블 캡슐 표백제 광고소재",
+      ov: "라비킷 쏙터블 캡슐 표백제의 SNS 퍼포먼스 광고소재를 외주로 작업했습니다. 처음 한 번 맡겨 주신 뒤 결과물에 만족하셔서 지금까지 꾸준히 소재 제작을 이어가고 있습니다. 가격 소구, 쿠팡 1위·완판 배지, 모델 소구 등 메시지마다 다른 레이아웃을 시도해 소재별로 성과를 비교할 수 있도록 제작했습니다.",
+      thumb: "images/lv-1.jpg", del: ["Ad Creative", "1080 × 1080"],
+      sqgrid: ["images/lv-1.jpg", "images/lv-2.jpg", "images/lv-3.jpg", "images/lv-4.jpg", "images/lv-5.jpg", "images/lv-6.jpg", "images/lv-7.jpg", "images/lv-8.jpg", "images/lv-9.jpg", "images/lv-10.jpg"] },
+    { slug: "lovelive-exhibition", client: "lovelive", brand: "Love Live!", name: "15주년 서울 전시회 상세페이지", period: "2026.10", tone: "#FBE3EE", dot: "#E2508E",
+      head: "러브라이브! 시리즈 15주년 기념 서울 전시회 상세페이지",
+      ov: "러브라이브! 시리즈 15주년 기념 서울 전시회의 예매 상세페이지를 외주로 작업했습니다. 전시 포스터의 핑크 톤과 케이크·풍선 모티프, 벚꽃 배경 등 전시 콘셉트에 최대한 맞추어, 전시 개요부터 티켓 안내, 구매 특전, 전시 콘텐츠, 굿즈, 관람·예매 안내까지 한 흐름으로 구성했습니다.",
+      thumb: "images/ll-th.jpg",
+      details: [{ name: "Detail Page", img: "images/ll-dp.jpg", w: 860, h: 12291 }],
+      dpDesc: "포스터의 컬러와 그래픽을 그대로 이어받아 섹션마다 핑크·퍼플 톤 배경을 바꿔 가며, 긴 안내 정보도 티켓 카드와 표로 한눈에 읽히도록 정리했습니다.",
+      dpRows: [["Size", "860 × 12291"], ["Sections", "전시 개요 · 티켓 · 특전 · 전시 콘텐츠 · 굿즈 · 관람 안내"]] },
     { slug: "gogodive-ig-planning", client: "gogodive", brand: "Gogo Dive", name: "주간 인스타그램 기획 콘텐츠", period: "2026.09 — Present", tone: "#E1EFF2", flowTone: "#B9DCE6", dot: "#1F6F8B",
       head: "기획부터 디자인까지, 주간 인스타그램 콘텐츠",
       ov: "라세린, 시크릿스, 딥바이브, 인투더블루 네 브랜드의 인스타그램 피드를 매주 직접 기획하고 디자인하고 있습니다. 브랜드마다 이번 주차에 보여줄 제품을 정하고, 콘셉트와 기획의도, 장별 구성, 게시글 문구까지 함께 정리한 뒤 디자인 작업을 진행하고 있습니다.",
@@ -977,6 +995,12 @@ html { overflow-x: clip; }
         { label: "양말 체험단 모집", insta: ["images/ks-exp1.jpg", "images/ks-exp2.jpg"], post: { account: "ksox_official", caption: "케이싹 양말 체험단 모집\n착용 컷과 카피로 시선을 끈 뒤, 두 번째 장에서 참여 방법과 체험 제품, 미션을 표로 정리했습니다." } }
       ] },
   ];
+  [["gommoong-character-brand", "2021.12 — Present", "#E07A78"], ["kucream", "2022.11 — 2022.12", "#E63946"], ["canard-bebe", "2023.01 — 2023.02", "#C9A27E"], ["holy-moly-pizza", "2023.07 — 2023.08", "#D9452B"], ["k-yokai-village", "2023.04 — 2023.05", "#2E4A7A"]].forEach(function (a) {
+    var q = P.filter(function (x) { return x.slug === a[0]; })[0]; if (!q) return;
+    var g = (GALLERY[q.slug] || []).map(function (x) { return x.port ? { src: x.port, port: 1 } : { src: x.w || (x.pair && x.pair[0]) }; }).filter(function (x) { return x.src; });
+    K.push({ slug: "pp-" + q.slug, client: "personal-projects", brand: "Personal", name: q.name, period: a[1], tone: "#F1EBE3", dot: a[2],
+      ov: q.ov, thumb: q.sq || q.thumb, del: q.tags, gal: [{ src: q.cover || q.thumb }].concat(g) });
+  });
   var MM_AD1 = "images/mm-ad1.gif";
   var H_LASERIN = "images/h-laserin.jpg", H_L7 = "images/h-l7.jpg", H_LUCKY = "images/h-lucky.jpg", H_BF = "images/h-bf.jpg", H_WN = "images/wn-hero.jpg";
   var MM_HERO = "images/mm-hero.gif";
@@ -1022,6 +1046,22 @@ html { overflow-x: clip; }
       chapters: [{ name: "K'sox", tone: "#E4ECF8", items: [] }],
       works: [], recipe: 4, pal: ["#2F6B4F", "#F1EBDC", "#E9B44C", "#1B1B1B"], word: "K'sox",
       ov: "2024년 5월부터 함께하고 있는 고객사입니다. 시즌별 카탈로그와 상세페이지, 패키지, 인스타그램·홈페이지 콘텐츠까지 브랜드 전반의 그래픽 디자인을 꾸준히 이어가고 있습니다." },
+    { slug: "lavikit", tabs: true, name: "Lavikit", period: "Freelance — Ongoing", status: "Ongoing", role: "Ad Creative Design",
+      head: "라비킷 쏙터블 광고소재", flowTone: "#BFD6FA",
+      flow: ["images/lv-1.jpg", "images/lv-6.jpg", "images/lv-2.jpg", "images/lv-9.jpg", "images/lv-4.jpg", "images/lv-7.jpg", "images/lv-5.jpg", "images/lv-10.jpg", "images/lv-3.jpg", "images/lv-8.jpg"],
+      phone: [{ img: "images/lv-1.jpg", t: "쏙터블 광고소재", s: "Lavikit · 가격 소구" }, { img: "images/lv-10.jpg", t: "쏙터블 광고소재", s: "Lavikit · 모델 소구" }, { img: "images/lv-4.jpg", t: "쏙터블 광고소재", s: "Lavikit · 제품 소구" }, { img: "images/lv-5.jpg", t: "쏙터블 광고소재", s: "Lavikit · 한정수량" }],
+      spec: [["Client", "Lavikit"], ["Type", "Freelance"], ["Deliverables", "SNS Ad Creative"], ["Tools", "Photoshop"], ["Period", "Ongoing"]],
+      chapters: [{ name: "Lavikit", tone: "#E3EEFC", items: [] }],
+      works: [], recipe: 2, pal: ["#1E63E9", "#E3EEFC", "#FFE53B", "#0F0F0F"], word: "Lavikit",
+      ov: "라비킷 쏙터블 캡슐 표백제의 광고소재를 외주로 맡고 있습니다. 처음 한 번 맡겨 주신 뒤 결과물에 만족하셔서, 그 뒤로도 꾸준히 소재 제작을 이어서 맡겨 주고 계십니다." },
+    { slug: "lovelive", tabs: true, name: "Love Live! Exhibition", period: "One-off Project", status: "", role: "Detail Page Design",
+      head: "러브라이브! 시리즈 15주년 서울 전시회", flowTone: "#F6C6DA",
+      flow: ["images/ll-th.jpg", "images/ll-dp.jpg", "images/ll-th.jpg"],
+      phone: [{ img: "images/ll-th.jpg", t: "15th Anniversary", s: "Love Live! · Exhibition in Seoul" }],
+      spec: [["Client", "TAKIEL · SpaceY"], ["Type", "Freelance"], ["Deliverables", "Detail Page"], ["Tools", "Photoshop"], ["Period", "2026.10"]],
+      chapters: [{ name: "Love Live!", tone: "#FBE3EE", items: [] }],
+      works: [], recipe: 2, pal: ["#E2508E", "#FBE3EE", "#8E5BB5", "#2B1B2E"], word: "Love Live!",
+      ov: "러브라이브! 시리즈 15주년 기념 서울 전시회의 상세페이지를 외주로 작업했습니다. 전시 포스터와 콘셉트에 최대한 맞추어 디자인했습니다." },
     { slug: "atflee", tabs: true, name: "Atflee", period: "2025.03 —", role: "Brand Content Design",
       works: [], recipe: 2, pal: ["#6BFF2F", "#0A0A0A", "#7DB93A", "#FFFFFF"], word: "Atflee",
       spec: [["Client", "Atflee"], ["Field", "Contents Design"], ["Deliverables", "Event Banner / SNS Contents"], ["Tools", "Photoshop · Illustrator"]],
@@ -1038,11 +1078,17 @@ html { overflow-x: clip; }
     { slug: "roveton", name: "ROVETON", period: "2025.07 — 2026.03", status: "Completed", role: "Brand Identity / Content Design",
       works: ["roveton-bi-guidebook"], recipe: 3, pal: ["#DF4710", "#0D0D0D", "#BFBFBF", "#FFFFFF"], word: "ROVETON", use: "roveton-bi-guidebook",
       ov: "‘Carry Less, Live More’를 슬로건으로 하는 캐리어 브랜드 ROVETON의 브랜드 디자인을 구독 형태로 함께 진행했습니다." },
-    { slug: "personal-projects", name: "Personal Projects", period: "Selected Works", status: "", role: "Branding / Packaging / Character", 
+    { slug: "personal-projects", tabs: true, name: "Personal Projects", period: "Selected Works", status: "", role: "Branding / Packaging / Character",
+      head: "직접 기획하고 만든 개인 작업", flowTone: "#E8DCC8",
+      flow: ["images/h-gommoong.jpg", "images/kc-1.jpg", "images/cb-1.jpg", "images/gm-3.jpg", "images/hm-1.jpg", "images/ky-1.jpg", "images/kc-3.jpg", "images/cb-3.jpg", "images/hm-3.jpg"],
+      phone: [{ img: "images/h-gommoong.jpg", t: "Gommoong", s: "Character Brand" }, { img: "images/t-kucream.jpg?v=2", t: "KUCREAM", s: "Cookie & Ice cream" }, { img: "images/t-canard.jpg?v=2", t: "Canard Bebe", s: "Cosmetics" }, { img: "images/t-holy.jpg?v=2", t: "Holy Moly Pizza", s: "Pizza" }, { img: "images/t-kyokai.jpg?v=2", t: "K-Yokai Village", s: "Experience Branding" }],
+      spec: [["Type", "Personal Projects"], ["Field", "Branding · Character · Package"], ["Works", "05"], ["Tools", "Photoshop · Illustrator · Procreate"]],
+      chapters: [{ name: "Personal", tone: "#F1EBE3", items: [] }],
+
       works: ["gommoong-character-brand", "kucream", "canard-bebe", "holy-moly-pizza", "k-yokai-village"], recipe: 2, pal: ["#E8DCC8", "#C0392B", "#2E4A7A", "#1E1E1E"], word: "Personal", use: "gommoong-character-brand",
       ov: "클라이언트 업무 밖에서 직접 기획하고 만든 캐릭터 브랜드와 브랜딩·패키지 작업을 모았습니다." }
   ];
-  var CARD = { "lotte-hotels": "images/lt-card.jpg", "ksox": "images/ks-card.jpg", "millimom": "images/mm-card.jpg", "gogodive": "images/gg-card.jpg", "atflee": "images/af-card.jpg" };
+  var CARD = { "lavikit": "images/lv-1.jpg", "lovelive": "images/ll-th.jpg", "lotte-hotels": "images/lt-card.jpg", "ksox": "images/ks-card.jpg", "millimom": "images/mm-card.jpg", "gogodive": "images/gg-card.jpg", "atflee": "images/af-card.jpg" };
   C.forEach(function (c, k) {
     c.k = k;
     var u = c.use && P.filter(function (x) { return x.slug === c.use; })[0];
@@ -1061,6 +1107,8 @@ html { overflow-x: clip; }
       "ksox": { imgs: (c.flow || []), ph: c.phone || [] },
       "millimom": { imgs: [MM_HERO].concat(phOf(c, 5)), ph: [{ img: MM_AD1, t: "Ad Creative", s: "Millimom · 광고소재" }] },
       "gogodive": { imgs: (c.flow || []), ph: c.phone || [] },
+      "lovelive": { imgs: (c.flow || []), ph: c.phone || [] },
+      "lavikit": { imgs: (c.flow || []), ph: c.phone || [] },
       "atflee": { imgs: [H_LUCKY].concat(phOf(c, 5)), ph: [{ img: H_LUCKY, t: "Lucky Festa", s: "Atflee · 이벤트 콘텐츠" }] },
       "roveton": { imgs: [SQ["roveton-bi-guidebook"], G()[3].pair[0], G()[3].pair[1], G()[6].pair[0]], ph: [{ img: SQ["roveton-bi-guidebook"], t: "ROVETON", s: "Brand Identity Guidebook" }] },
       "wanini-musical": { imgs: [H_WN, COVER["blue-lion-wanini-musical"], H_WN], ph: [{ img: H_WN, t: "푸른 사자 와니니", s: "Musical Poster" }] },
@@ -1096,15 +1144,15 @@ html { overflow-x: clip; }
   }
 
   /* ---------- 홈 채우기 ---------- */
-  var FT = { "gogodive": LBF.ig[0], "millimom": "images/mm-dec-th.jpg", "ksox": "images/ks-exp1.jpg", "atflee": AF.ig, "lotte-hotels": "images/t-l7sq.jpg", "wanini-musical": "images/wn-poster.jpg", "roveton": "images/rv-hero.jpg", "personal-projects": "images/h-gommoong.jpg" };
+  var FT = { "gogodive": LBF.ig[0], "millimom": "images/mm-dec-th.jpg", "ksox": "images/ks-exp1.jpg", "atflee": AF.ig, "lotte-hotels": "images/t-l7sq.jpg", "wanini-musical": "images/wn-poster.jpg", "roveton": "images/rv-hero.jpg", "personal-projects": "images/h-gommoong.jpg", "lavikit": "images/lv-1.jpg", "lovelive": "images/ll-th.jpg" };
   function fwHTML(c) {
     return '<a class="fw__i" href="' + (c.project ? "#p-" + c.project : "#c-" + c.slug) + '"><div class="fw__m"><img loading="lazy" alt="' + c.name + '" src="' + (FT[c.slug] || c.img) + '"></div><span class="fw__t">' + c.name + '</span><span class="fw__s">' + c.period + " · " + c.role + "</span></a>";
   }
   /* 전체 작업 — 최신순 */
   var WORKS = [
     ["k", "millimom-milli-mas", 202612.3], ["k", "gogodive-ig-planning", 202612.2], ["k", "ksox-instagram", 202612.1],
-    ["k", "laserin-black-friday", 202611.23], ["k", "secrets-black-friday", 202611.16], ["k", "laserin-serinity", 202611.09], ["k", "millimom-black-milli-day", 202611.08],
-    ["k", "laserin-swim-week", 202610.27], ["k", "ksox-catalog", 202610], ["k", "millimom-ad-creative", 202606], ["k", "ksox-detail", 202605],
+    ["k", "lavikit-ad-creative", 202611.3], ["k", "laserin-black-friday", 202611.23], ["k", "secrets-black-friday", 202611.16], ["k", "laserin-serinity", 202611.09], ["k", "millimom-black-milli-day", 202611.08],
+    ["k", "laserin-swim-week", 202610.27], ["k", "lovelive-exhibition", 202610.5], ["k", "ksox-catalog", 202610], ["k", "millimom-ad-creative", 202606], ["k", "ksox-detail", 202605],
     ["p", "roveton-bi-guidebook", 202603], ["p", "blue-lion-wanini-musical", 202601], ["k", "ksox-stocking-package", 202504], ["k", "atflee-lucky-festa", 202503],
     ["p", "l7-myeongdong-retro-poster", 202502], ["k", "atflee-wally-edition", 202412],
     ["p", "gommoong-character-brand", 202112], ["p", "kucream", 202000], ["p", "canard-bebe", 201999], ["p", "holy-moly-pizza", 201998], ["p", "k-yokai-village", 201997]
@@ -1390,12 +1438,12 @@ html { overflow-x: clip; }
   function tabsHTML(c) {
     var ks = K.filter(function (k) { return k.client === c.slug; });
     return '<section class="tb" data-tabs="' + c.slug + '"><div class="tb__bar">' + ks.map(function (k, i) {
-      var del = ["Banner", "Popup", "Event", "Instagram", "Detail Page", k.packTitle || "Package"].filter(function (x, j) { return [k.banner, k.popup, k.event, k.insta || k.feeds, k.details, k.pack][j]; });
+      var del = ["Banner", "Popup", "Event", "Instagram", "Detail Page", k.packTitle || "Package"].filter(function (x, j) { return [k.banner, k.popup, k.event, k.insta || k.feeds, k.details, k.pack][j]; }); if (k.del) del = k.del;
       return '<button class="tb__t' + (i ? "" : " on") + '" data-k="' + k.slug + '" data-label="' + k.brand + " · " + k.name + '" aria-label="' + k.brand + " " + k.name + '"><span class="tb__th"><img alt="" src="' + (k.thumb || (k.insta ? k.insta[0] : k.kv.img)) + '"></span><span class="tb__tx"><small><i style="background:' + k.dot + '"></i>' + k.brand + " · " + k.period.split(" — ")[0] + "</small><b>" + k.name + "</b><em>" + del.join(" · ") + "</em></span></button>";
     }).join("") + '</div><div class="tb__panel"></div></section>';
   }
   function panelHTML(k) {
-    var del = ["Web Banner", "Mobile Banner", "Popup", "Event Page", "Instagram", "Detail Page", k.packTitle || "Package"].filter(function (x, i) { return [k.banner, k.banner && k.banner.mo, k.popup, k.event, k.insta || k.feeds, k.details, k.pack][i]; });
+    var del = ["Web Banner", "Mobile Banner", "Popup", "Event Page", "Instagram", "Detail Page", k.packTitle || "Package"].filter(function (x, i) { return [k.banner, k.banner && k.banner.mo, k.popup, k.event, k.insta || k.feeds, k.details, k.pack][i]; }); if (k.del) del = k.del;
     var pop = Array.isArray(k.popup) ? k.popup : (k.popup ? [k.popup] : []);
     var ev = k.event ? [].concat(k.event)[0] : null;
     var h = '<div class="tp__info"><div><b class="tp__n">' + k.name + '</b><span class="tp__p">' + k.brand + " · " + k.period + '</span></div><p>' + k.ov + '</p><div class="cl__tags">' + del.map(function (d) { return "<span>" + d + "</span>"; }).join("") + "</div></div>";
@@ -1411,6 +1459,8 @@ html { overflow-x: clip; }
       (k.tiles ? '<div class="pk__tiles">' + k.tiles.map(function (src, i) { var cap = [null, k.pack[0], k.pack[1], k.pack[2], k.pack[3]][i];
         return '<figure class="rvt' + (i ? "" : " wide") + '" style="--d:' + (i % 2) * 0.08 + 's"><img loading="lazy" alt="' + (cap ? cap.cap : "Package") + '" src="' + src + '">' + (cap ? "<figcaption><b>" + cap.cap + "</b>" + cap.d + "</figcaption>" : "") + "</figure>"; }).join("") + "</div>" : '<div class="pk__grid' + (k.packCols === 2 ? " c2" : "") + '">' + k.pack.map(function (x, i) { return '<figure class="rvt' + (i ? "" : " big") + '" style="--d:' + (i % 3) * 0.08 + 's"><img loading="lazy" alt="' + x.cap + '" src="' + x.img + '"><figcaption><b>' + x.cap + "</b>" + x.d + "</figcaption></figure>"; }).join("") + "</div>") + "</section>";
     if (k.subs) h += '<div class="tp__subs">' + k.subs.map(function (x) { return '<figure class="rvt"><img loading="lazy" alt="' + x.cap + '" src="' + x.img + '"><figcaption>' + x.cap + "</figcaption></figure>"; }).join("") + "</div>";
+    if (k.sqgrid) h += '<section class="sqg">' + k.sqgrid.map(function (src, i) { return '<figure class="rvt" style="--d:' + (i % 5) * 0.05 + 's"><img loading="lazy" alt="' + k.name + " " + (i + 1) + '" src="' + src + '"></figure>'; }).join("") + "</section>";
+    if (k.gal) h += '<section class="pg">' + k.gal.map(function (g, i) { return '<figure class="rvt' + (g.port ? " port" : "") + '"><img loading="' + (i ? "lazy" : "eager") + '" alt="' + k.name + " " + (i + 1) + '" src="' + g.src + '"></figure>'; }).join("") + "</section>";
     if (k.ads) h += adsHTML(k);
     if (k.feeds) h += '<section class="igs">' + feedsHTML(k) + "</section>";
     else if (k.insta) h += '<section class="igs">' + igHTML(k) + "</section>";
