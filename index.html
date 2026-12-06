@@ -517,6 +517,7 @@ html { overflow-x: clip; }
 @media (max-width: 800px) { .ad { grid-template-columns: 1fr; margin-right: 24px; } .ad__phone { margin: 0 auto; } }
 .fd__p.pl { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 40px; align-items: start; max-width: 1240px; margin: 0 auto; }
 .fd__p.pl[hidden] { display: none; }
+.pl__r { min-width: 0; }
 .plan { position: sticky; top: 96px; padding: 28px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px rgba(15,15,15,.08); }
 .plan__top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 18px; }
 .plan__b { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; }
@@ -831,7 +832,7 @@ html { overflow-x: clip; }
   var K = [
     { slug: "gogodive-ig-planning", client: "gogodive", brand: "Gogo Dive", name: "주간 인스타그램 기획 콘텐츠", period: "2026.09 — Present", tone: "#E1EFF2", flowTone: "#B9DCE6", dot: "#1F6F8B",
       head: "기획부터 디자인까지, 주간 인스타그램 콘텐츠",
-      ov: "라세린, 시크릿스, 딥바이브, 인투더블루 네 브랜드의 인스타그램 피드를 매주 직접 기획하고 디자인하고 있습니다. 브랜드마다 이번 주에 보여줄 제품을 정하고, 콘셉트와 기획의도, 장별 구성, 게시글 문구까지 함께 정리한 뒤 디자인으로 이어갑니다.",
+      ov: "라세린, 시크릿스, 딥바이브, 인투더블루 네 브랜드의 인스타그램 피드를 매주 직접 기획하고 디자인하고 있습니다. 브랜드마다 이번 주차에 보여줄 제품을 정하고, 콘셉트와 기획의도, 장별 구성, 게시글 문구까지 함께 정리한 뒤 디자인 작업을 진행하고 있습니다.",
       thumb: "images/gp-sk1.jpg",
       feeds: [
         { label: "수꾸 — 수경케이스 꾸미기", brand: "Laserin", insta: ["images/gp-sk1.jpg", "images/gp-sk2.jpg", "images/gp-sk3.jpg"], plan: { dot: "#F06A3B", concept: "말랑가드 수경케이스 · 지비츠 4종", flow: ["수꾸 소개", "제품과 꾸미기 포인트", "완성된 조합"], text: "말랑가드 수경케이스에 지비츠를 꽂아 꾸밀 수 있다는 점이 매력적인데, 이 부분을 더 적극적으로 소개해도 좋겠다고 생각하였습니다. 그래서 ‘수꾸(수경케이스 꾸미기)’를 주제로, 고객분들이 제품을 보고 직접 나만의 조합을 만들어보고 싶도록 기획해보았습니다. 라세린의 귀엽고 키치한 분위기를 살려 꾸미는 재미와 제품의 매력을 함께 보여주고자 했습니다. 하나의 게시물에 총 3장을 넘겨 볼 수 있도록 구성했으며, 수꾸 소개 → 제품과 꾸미기 포인트 → 완성된 조합 순으로 자연스럽게 이어지도록 제작했습니다." }, post: { account: "laserin_swim", caption: "수영 준비 끝? 수꾸도 챙겨야지! 🩵 다꾸 다음은 수꾸, 수경케이스 꾸미기 ✨ 말랑가드 수경케이스 뒷면에 좋아하는 지비츠를 하나씩 콕! 하트부터 물고기까지, 내 취향대로 조합하면 나만의 수꾸 완성 💖 분명 수경케이스인데… 자꾸 자랑하고 싶어지는 걸? 같이 수꾸하고 싶은 수친에게 보내주세요 🏊‍♀️", tags: "#라세린 #LASERIN #말랑가드 #수경케이스 #수꾸 #수경케이스꾸미기 #수영용품" } },
@@ -900,6 +901,23 @@ html { overflow-x: clip; }
       instaDesc: "모집 공고 캐러셀 5장입니다. 표지에서 모집 소식을 알리고, 세리니티 소개, 혜택, 모집 일정, 신청 방법 순서로 이어지게 구성했습니다.",
       kv: { img: SR[0], w: 1080, h: 1350 },
       insta: SR },
+    { slug: "ksox-detail", client: "ksox", brand: "K'sox", name: "Product Detail Page", period: "2024.05 — Present", tone: "#E4ECF8", dot: "#1F3FBF",
+      ov: "케이싹에서 판매하는 모든 제품의 상세페이지를 디자인하고 있습니다. ‘Match the Sock’ 타이틀 아래 착용컷과 연출컷, 디테일, 컬러, 제품 스펙 순으로 같은 틀을 유지해 어떤 제품을 봐도 일관되게 읽히도록 구성했습니다.",
+      thumb: "images/ks-dp2.jpg",
+      details: [{ name: "Stripe Tabi", img: "images/ks-dp1.jpg", w: 267, h: 2576 }, { name: "Roll Edge Basic", img: "images/ks-dp2.jpg", w: 275, h: 2576 }],
+      dpDesc: "전 제품 상세페이지를 같은 구성으로 작업했습니다. 착용컷과 연출컷으로 분위기를 먼저 보여 주고, 디테일 컷과 컬러 칩, 제품 스펙 표로 마무리했습니다.",
+      dpRows: [["Structure", "Match the Sock · 착용컷 · 디테일 · 컬러 · 스펙"], ["Scope", "전 제품 상세페이지"]] },
+    { slug: "ksox-stocking-package", client: "ksox", brand: "K'sox", name: "Stocking Package", period: "2025.04", tone: "#E4ECF8", dot: "#1F3FBF",
+      ov: "케이싹 프리미엄 스타킹 패키지 디자인 제안입니다. 드라마 〈브리저튼〉의 로맨틱 클래식 무드에서 영감을 받아, 레이스와 플로럴 패턴, 장식 프레임으로 클래식하면서도 감각적인 여성스러움을 담았습니다. 단순한 소모품이 아니라 착용하는 순간까지의 경험을 고려한 감성 패키지로 기획했고, A·B 두 가지 타입으로 제안했습니다.",
+      thumb: "images/ks-pk-th.jpg",
+      packDesc: "무드보드부터 A·B 두 가지 타입의 전개도와 실물 목업까지 패키지 제안 과정을 정리했습니다.",
+      pack: [{ img: "images/ks-pk5.jpg", cap: "Type A", d: "실물 목업" }, { img: "images/ks-pk3.jpg", cap: "Mood Board", d: "브리저튼에서 영감을 받은 로맨틱 클래식 무드" }, { img: "images/ks-pk4.jpg", cap: "Type A", d: "장식 프레임과 빈티지 패턴의 전개도" }, { img: "images/ks-pk6.jpg", cap: "Type B", d: "전개도" }, { img: "images/ks-pk7.jpg", cap: "Type B", d: "실물 목업" }] },
+    { slug: "ksox-catalog", client: "ksox", brand: "K'sox", name: "26FW Look Book Catalog", period: "2026.10", tone: "#E4ECF8", dot: "#1F3FBF",
+      ov: "케이싹 2026 FW 룩북 카탈로그입니다. 시즌 착용컷과 제품 컬러 라인업, 품번과 혼용률, 도매가까지 한 권에 담아 거래처가 바로 주문할 수 있도록 구성했습니다. 26FW 시즌과 ‘멜란지 무드’ 라인을 합본으로 묶은 108쪽 분량입니다.",
+      thumb: "images/ks-cat3.jpg",
+      packTitle: "Catalog", packKo: "카탈로그",
+      packDesc: "표지와 목차, 시즌 착용컷 페이지, 컬러 라인업 페이지, 타이츠 페이지까지 카탈로그 일부를 펼침면으로 보여드립니다.",
+      pack: [{ img: "images/ks-cat1.jpg", cap: "Cover · Contents", d: "2026 FW Look Book" }, { img: "images/ks-cat3.jpg", cap: "Lookbook", d: "시즌 착용컷" }, { img: "images/ks-cat9.jpg", cap: "Lookbook", d: "연출컷과 제품 정보" }, { img: "images/ks-cat12.jpg", cap: "Color Line-up", d: "베이직 라인 컬러 칩" }, { img: "images/ks-cat28.jpg", cap: "Tights", d: "타이츠 라인업" }, { img: "images/ks-cat108.jpg", cap: "Back Cover", d: "멜란지 무드" }] },
     { slug: "ksox-instagram", client: "ksox", brand: "K'sox", name: "Instagram Contents", period: "2026.05 — 2026.12", tone: "#E4ECF8", flowTone: "#BCD0F0", dot: "#1F3FBF",
       head: "케이싹 인스타그램 콘텐츠",
       ov: "케이싹 공식 인스타그램에 게시된 콘텐츠입니다. 매달 돌아오는 휴무·배송 안내는 같은 달력 구성을 유지하면서 계절 소재와 컬러를 바꿔 시즌감을 살렸고, 할로윈 이벤트와 여름 한정 이벤트, 양말 체험단 모집 콘텐츠도 함께 작업했습니다.",
@@ -952,7 +970,7 @@ html { overflow-x: clip; }
       ov: "2026년 1월부터 함께하고 있는 고객사입니다. 브랜드 콘텐츠 디자인을 맡아 진행하고 있습니다." },
     { slug: "ksox", tabs: true, nat: true, name: "K'sox", period: "2024.05 — Present", status: "Ongoing", role: "Brand Content Design",
       head: "케이싹", flowTone: "#BCD0F0",
-      flow: ["images/ks-dec.jpg", "images/ks-exp1.jpg", "images/ks-may.jpg", "images/ks-hw.jpg", "images/ks-aug.jpg", "images/ks-summer.jpg", "images/ks-sep.jpg", "images/ks-exp2.jpg", "images/ks-nov.jpg"],
+      flow: ["images/ks-dec.jpg", "images/ks-pk-th.jpg", "images/ks-exp1.jpg", "images/ks-cat3.jpg", "images/ks-may.jpg", "images/ks-hw.jpg", "images/ks-aug.jpg", "images/ks-summer.jpg", "images/ks-sep.jpg", "images/ks-exp2.jpg", "images/ks-nov.jpg"],
       phone: [{ img: "images/ks-dec.jpg", t: "12월 배송안내", s: "K'sox · 휴무 공지" }, { img: "images/ks-hw.jpg", t: "할로윈 이벤트", s: "K'sox · 2026 이벤트" }, { img: "images/ks-summer.jpg", t: "여름 한정 이벤트", s: "K'sox · 무조건 3켤레" }, { img: "images/ks-exp1.jpg", t: "양말 체험단 모집", s: "K'sox · 체험단" }, { img: "images/ks-nov.jpg", t: "11월 배송안내", s: "K'sox · 휴무 공지" }],
       spec: [["Client", "K'sox"], ["Field", "Contents Design"], ["Deliverables", "Catalog · Detail Page · Package · SNS Contents"], ["Tools", "Photoshop · Illustrator"], ["Period", "2024.05 — Present"]],
       chapters: [{ name: "K'sox", tone: "#E4ECF8", items: [] }],
@@ -1196,7 +1214,7 @@ html { overflow-x: clip; }
   }
   function feedsHTML(k) {
     return '<div class="fd">' + (k.feeds.length > 1 ? '<div class="fd__bar">' + k.feeds.map(function (f, i) { return '<button data-f="' + i + '"' + (i ? "" : ' class="on"') + '><b>' + String(i + 1).padStart(2, "0") + "</b>" + f.label + "</button>"; }).join("") + "</div>" : "") +
-      k.feeds.map(function (f, i) { return '<div class="fd__p' + (f.plan ? " pl" : "") + '"' + (i ? " hidden" : "") + ">" + (f.plan ? planHTML(f) : "") + igHTML({ insta: f.insta, igPost: f.post || k.igPost, igSq: f.sq, brand: f.brand || k.brand }) + "</div>"; }).join("") + "</div>";
+      k.feeds.map(function (f, i) { return '<div class="fd__p' + (f.plan ? " pl" : "") + '"' + (i ? " hidden" : "") + ">" + (f.plan ? planHTML(f) + '<div class="pl__r">' : "") + igHTML({ insta: f.insta, igPost: f.post || k.igPost, igSq: f.sq, brand: f.brand || k.brand }) + (f.plan ? "</div>" : "") + "</div>"; }).join("") + "</div>";
   }
   function igHTML(k) {
     var g = k.igPost || {}, n = k.insta.length;
@@ -1289,12 +1307,12 @@ html { overflow-x: clip; }
   function tabsHTML(c) {
     var ks = K.filter(function (k) { return k.client === c.slug; });
     return '<section class="tb" data-tabs="' + c.slug + '"><div class="tb__bar">' + ks.map(function (k, i) {
-      var del = ["Banner", "Popup", "Event", "Instagram", "Detail Page", "Package"].filter(function (x, j) { return [k.banner, k.popup, k.event, k.insta || k.feeds, k.details, k.pack][j]; });
+      var del = ["Banner", "Popup", "Event", "Instagram", "Detail Page", k.packTitle || "Package"].filter(function (x, j) { return [k.banner, k.popup, k.event, k.insta || k.feeds, k.details, k.pack][j]; });
       return '<button class="tb__t' + (i ? "" : " on") + '" data-k="' + k.slug + '" data-label="' + k.brand + " · " + k.name + '" aria-label="' + k.brand + " " + k.name + '"><span class="tb__th"><img alt="" src="' + (k.thumb || (k.insta ? k.insta[0] : k.kv.img)) + '"></span><span class="tb__tx"><small><i style="background:' + k.dot + '"></i>' + k.brand + " · " + k.period.split(" — ")[0] + "</small><b>" + k.name + "</b><em>" + del.join(" · ") + "</em></span></button>";
     }).join("") + '</div><div class="tb__panel"></div></section>';
   }
   function panelHTML(k) {
-    var del = ["Web Banner", "Mobile Banner", "Popup", "Event Page", "Instagram", "Detail Page", "Package"].filter(function (x, i) { return [k.banner, k.banner && k.banner.mo, k.popup, k.event, k.insta || k.feeds, k.details, k.pack][i]; });
+    var del = ["Web Banner", "Mobile Banner", "Popup", "Event Page", "Instagram", "Detail Page", k.packTitle || "Package"].filter(function (x, i) { return [k.banner, k.banner && k.banner.mo, k.popup, k.event, k.insta || k.feeds, k.details, k.pack][i]; });
     var pop = Array.isArray(k.popup) ? k.popup : (k.popup ? [k.popup] : []);
     var ev = k.event ? [].concat(k.event)[0] : null;
     var h = '<div class="tp__info"><div><b class="tp__n">' + k.name + '</b><span class="tp__p">' + k.brand + " · " + k.period + '</span></div><p>' + k.ov + '</p><div class="cl__tags">' + del.map(function (d) { return "<span>" + d + "</span>"; }).join("") + "</div></div>";
@@ -1303,10 +1321,10 @@ html { overflow-x: clip; }
       (ev ? '<div class="tp__col"><div class="tp__ev' + (ev.h / ev.w > 2 ? " scroll" : "") + '" style="aspect-ratio:' + (ev.h / ev.w > 2 ? "0.56" : ev.w + " / " + ev.h) + '"><img alt="이벤트 페이지" src="' + ev.img + '"></div><span class="tp__cap">Event Page</span></div>' : "") + "</div>";
     if (k.details) {
       var d0 = k.details[0];
-      h += dpHTML({ name: "Detail Page", desc: "제품 상세페이지입니다. 캐릭터 협업 포인트와 증정품, 제품 라인업까지 한 흐름으로 구성했습니다." + (k.details.length > 1 ? '<span class="dpsw">' + k.details.map(function (d, i) { return '<button data-src="' + i + '"' + (i ? "" : ' class="on"') + ">" + d.name + "</button>"; }).join("") + "</span>" : ""), rows: [["Size", d0.w + " × " + d0.h]], long: d0.img, lw: d0.w, lh: d0.h },
+      h += dpHTML({ name: "Detail Page", desc: (k.dpDesc || "제품 상세페이지입니다. 캐릭터 협업 포인트와 증정품, 제품 라인업까지 한 흐름으로 구성했습니다.") + (k.details.length > 1 ? '<span class="dpsw">' + k.details.map(function (d, i) { return '<button data-src="' + i + '"' + (i ? "" : ' class="on"') + ">" + d.name + "</button>"; }).join("") + "</span>" : ""), rows: k.dpRows || [["Size", d0.w + " × " + d0.h]], long: d0.img, lw: d0.w, lh: d0.h },
         '<div class="chap__no"><em style="--dot:' + k.dot + '">상세페이지</em><span>' + k.details.map(function (d) { return d.name; }).join(" · ") + "</span></div>", k);
     }
-    if (k.pack) h += '<section class="pk"><div class="kc__head" style="margin-bottom:28px"><div><div class="chap__no"><em style="--dot:' + k.dot + '">패키지</em><span>' + String(k.pack.length).padStart(2, "0") + ' items</span></div><h3 class="rvt">Package</h3></div><p class="rvt">제품 박스와 함께 들어가는 사용설명서, 해빗 트래커, 체크포인트 카드까지 구성물 전체를 디자인했습니다. 실제 인쇄 데이터를 목업으로 보여드립니다.</p></div>' +
+    if (k.pack) h += '<section class="pk"><div class="kc__head" style="margin-bottom:28px"><div><div class="chap__no"><em style="--dot:' + k.dot + '">' + (k.packKo || "패키지") + '</em><span>' + String(k.pack.length).padStart(2, "0") + ' items</span></div><h3 class="rvt">' + (k.packTitle || "Package") + '</h3></div><p class="rvt">' + (k.packDesc || "제품 박스와 함께 들어가는 사용설명서, 해빗 트래커, 체크포인트 카드까지 구성물 전체를 디자인했습니다. 실제 인쇄 데이터를 목업으로 보여드립니다.") + '</p></div>' +
       (k.tiles ? '<div class="pk__tiles">' + k.tiles.map(function (src, i) { var cap = [null, k.pack[0], k.pack[1], k.pack[2], k.pack[3]][i];
         return '<figure class="rvt' + (i ? "" : " wide") + '" style="--d:' + (i % 2) * 0.08 + 's"><img loading="lazy" alt="' + (cap ? cap.cap : "Package") + '" src="' + src + '">' + (cap ? "<figcaption><b>" + cap.cap + "</b>" + cap.d + "</figcaption>" : "") + "</figure>"; }).join("") + "</div>" : '<div class="pk__grid">' + k.pack.map(function (x, i) { return '<figure class="rvt' + (i ? "" : " big") + '" style="--d:' + (i % 3) * 0.08 + 's"><img loading="lazy" alt="' + x.cap + '" src="' + x.img + '"><figcaption><b>' + x.cap + "</b>" + x.d + "</figcaption></figure>"; }).join("") + "</div>") + "</section>";
     if (k.subs) h += '<div class="tp__subs">' + k.subs.map(function (x) { return '<figure class="rvt"><img loading="lazy" alt="' + x.cap + '" src="' + x.img + '"><figcaption>' + x.cap + "</figcaption></figure>"; }).join("") + "</div>";
