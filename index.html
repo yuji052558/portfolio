@@ -1903,7 +1903,8 @@ html { overflow-x: clip; }
   }
   window.addEventListener("hashchange", route);
   /* 링크로 처음 열면 항상 메인부터 */
-  try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; if (location.hash) history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; if (location.hash && !/^#(c|p|k)-|^#works$/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  var deepLink = /^#(c|p|k)-|^#works$/.test(location.hash);
 
   /* ---------- 메뉴 ---------- */
   var menu = $("#menu"), menuBtn = $("#menuBtn"), loading = true;
@@ -1959,7 +1960,7 @@ html { overflow-x: clip; }
     body.classList.remove("is-loading");
     if (!menu.classList.contains("open")) body.classList.remove("lock");
   }
-  if (reduce) { finishLoad(); lPct.textContent = "100%"; }
+  if (reduce || deepLink) { finishLoad(); lPct.textContent = "100%"; }
   else {
     var t0 = performance.now(), DUR = 2000, swap = setInterval(function () { ti = (ti + 1) % thumbs.length; lImg.src = thumbs[ti]; }, 130);
     (function step(now) {
