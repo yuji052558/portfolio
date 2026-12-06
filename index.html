@@ -152,6 +152,30 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .is-loading .hero__trail, .is-loading .hero__bottom { opacity: 0; }
 
 /* ===== 프로젝트 ===== */
+.fw__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 28px; }
+.fw__h { font-family: var(--serif, "Playfair Display", serif); font-weight: 500; font-size: clamp(36px, 3.6vw, 60px); letter-spacing: -0.03em; line-height: 1; margin: 0; }
+.fw__ctl { display: flex; align-items: center; gap: 10px; flex: none; }
+.fw__cnt { font-size: 14px; color: var(--mute); margin-right: 8px; font-variant-numeric: tabular-nums; } .fw__cnt b { color: #0F0F0F; font-weight: 500; }
+.fw__btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(15,15,15,.18); background: #fff; font-size: 16px; transition: opacity .3s, border-color .3s; }
+.fw__btn:hover { border-color: #0F0F0F; } .fw__btn:disabled { opacity: .35; pointer-events: none; }
+.fw__all { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 22px; border: 1px solid #0F0F0F; font-size: 14px; transition: background .3s, color .3s; }
+.fw__all:hover { background: #0F0F0F; color: #fff; }
+.fw__track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-behavior: smooth; padding-bottom: 4px; }
+.fw__track::-webkit-scrollbar { display: none; }
+.fw__i { flex: none; width: calc((100% - 16px * 5) / 5.5); min-width: 200px; scroll-snap-align: start; display: block; }
+.fw__m { aspect-ratio: 9 / 10; overflow: hidden; border-radius: 8px; background: #ece8e1; border: 1px solid rgba(15,15,15,.06); }
+.fw__m img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--ease); }
+.fw__i:hover .fw__m img, .aw__i:hover .fw__m img { transform: scale(1.04); }
+.fw__t { display: block; margin-top: 14px; font-family: var(--serif, "Playfair Display", serif); font-size: 18px; letter-spacing: -0.01em; }
+.fw__s { display: block; margin-top: 6px; font-size: 13px; color: var(--mute); }
+.fw__bar { display: flex; gap: 6px; margin-top: 28px; }
+.fw__bar i { width: 22px; height: 2px; background: rgba(15,15,15,.15); transition: background .3s, width .3s; } .fw__bar i.on { width: 32px; background: #0F0F0F; }
+.aw { padding-top: clamp(80px, 8vw, 140px); }
+.aw__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 16px; }
+.aw__i { display: block; min-width: 0; }
+.aw__i .fw__m { aspect-ratio: 4 / 5; }
+.wk { padding-bottom: 40px; }
+@media (max-width: 800px) { .fw__head { flex-wrap: wrap; } .fw__cnt { display: none; } .fw__i { width: 62vw; min-width: 0; } .aw__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; } .fw__t { font-size: 16px; } }
 .projects { padding-top: clamp(80px, 8vw, 150px); }
 .projects h2, .others h2 { font-size: 5.97vw; }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 56px; }
@@ -647,14 +671,20 @@ html { overflow-x: clip; }
     <h1 class="display fit"><span>Choi Yuji<br class="mbr"> Portfolio</span></h1>
     <div class="hero__trail" id="trail"></div>
     <div class="hero__bottom">
-      <p class="hero__desc">기획자로 시작해 브랜드·콘텐츠 디자이너로 일하고 있는 최유지입니다.<br>브랜드를 이해하고, 그 톤에 맞는 콘텐츠를 만들고 있습니다.</p>
+      <p class="hero__desc">기획자로 시작해 브랜드·콘텐츠 디자이너로 일하고 있는 최유지입니다.<br>브랜드를 이해하고, 그 톤에 맞는 콘텐츠를 디자인하고 있습니다.</p>
       <a href="#contact" class="link-line"><span>Let's talk</span><span aria-hidden="true">→</span></a>
     </div>
   </section>
 
-  <section class="projects" id="projects">
-    <h2 class="display">Featured Work</h2>
-    <div class="grid" id="homeGrid"></div>
+  <section class="projects fw" id="projects">
+    <div class="fw__head"><h2 class="fw__h">Featured Work</h2>
+      <div class="fw__ctl"><span class="fw__cnt" id="fwCnt"><b>01</b> / 08</span><button class="fw__btn" id="fwPrev" aria-label="이전">←</button><button class="fw__btn" id="fwNext" aria-label="다음">→</button><a class="fw__all" href="#works">View all</a></div></div>
+    <div class="fw__track" id="fwTrack"></div>
+    <div class="fw__bar" id="fwBar"></div>
+  </section>
+  <section class="aw" id="allworks">
+    <div class="fw__head"><h2 class="fw__h">All Works</h2><div class="fw__ctl"><a class="fw__all" href="#works">View all</a></div></div>
+    <div class="aw__grid" id="awGrid"></div>
   </section>
 
   <section class="about" id="about">
@@ -932,7 +962,7 @@ html { overflow-x: clip; }
       pack: [{ img: "images/ks-pk5.jpg", cap: "Type A", d: "실물 목업" }, { img: "images/ks-pk3.jpg", cap: "Mood Board", d: "브리저튼에서 영감을 받은 로맨틱 클래식 무드" }, { img: "images/ks-pk4.jpg", cap: "Type A", d: "장식 프레임과 빈티지 패턴의 전개도" }, { img: "images/ks-pk6.jpg", cap: "Type B", d: "전개도" }, { img: "images/ks-pk7.jpg", cap: "Type B", d: "실물 목업" }] },
     { slug: "ksox-catalog", client: "ksox", brand: "K'sox", name: "26FW Look Book Catalog", period: "2026.10", tone: "#E4ECF8", dot: "#1F3FBF",
       ov: "케이싹 2026 FW 룩북 카탈로그입니다. 시즌 착용컷과 제품 컬러 라인업, 품번과 혼용률, 도매가까지 한 권에 담아 거래처가 바로 주문할 수 있도록 구성했습니다. 26FW 시즌과 ‘멜란지 무드’ 라인을 합본으로 묶은 108쪽 분량입니다.",
-      thumb: "images/ks-cat3.jpg",
+      thumb: "images/ks-cat-th.jpg",
       packTitle: "Catalog", packKo: "카탈로그", packCols: 2,
       packDesc: "표지와 목차, 시즌 착용컷 페이지, 제품 라인업 페이지까지 카탈로그 일부를 펼침면으로 보여드립니다.",
       pack: [{ img: "images/ks-cat1.jpg", cap: "Cover · Contents", d: "2026 FW Look Book" }, { img: "images/ks-cat3.jpg", cap: "Lookbook", d: "시즌 착용컷" }, { img: "images/ks-cat9.jpg", cap: "Lookbook", d: "연출컷과 제품 정보" }, { img: "images/ks-cat12.jpg", cap: "Lookbook", d: "착용컷과 컬러 구성" }, { img: "images/ks-cat28.jpg", cap: "Line-up", d: "품번·컬러 칩·혼용률·도매가" }, { img: "images/ks-cat108.jpg", cap: "Back Cover", d: "멜란지 무드" }] },
@@ -1062,11 +1092,48 @@ html { overflow-x: clip; }
     return '<section class="contact" id="contact"><h2 class="display fit contact__title"><span>Let’s Talk</span></h2>' +
       '<p class="visit" data-visit>Today <b class="v-day">0</b> · Total <b class="v-all">0</b></p>' +
       '<p class="contact__mail"><a href="mailto:juke052558@gmail.com">juke052558@gmail.com</a></p>' +
-      '<p class="contact__links"><a href="https://notefolio.net/juke052558" target="_blank" rel="noopener">Notefolio</a><!-- Behance·LinkedIn 주소 받으면 추가 --></p></section>';
+      '</section>';
   }
 
   /* ---------- 홈 채우기 ---------- */
-  $("#homeGrid").innerHTML = C.map(clientCard).join("");
+  var FT = { "gogodive": LBF.ig[0], "millimom": "images/mm-dec-th.jpg", "ksox": "images/ks-exp1.jpg", "atflee": AF.ig, "lotte-hotels": "images/t-l7sq.jpg", "wanini-musical": "images/wn-poster.jpg", "roveton": "images/rv-hero.jpg", "personal-projects": "images/h-gommoong.jpg" };
+  function fwHTML(c) {
+    return '<a class="fw__i" href="' + (c.project ? "#p-" + c.project : "#c-" + c.slug) + '"><div class="fw__m"><img loading="lazy" alt="' + c.name + '" src="' + (FT[c.slug] || c.img) + '"></div><span class="fw__t">' + c.name + '</span><span class="fw__s">' + c.period + " · " + c.role + "</span></a>";
+  }
+  /* 전체 작업 — 최신순 */
+  var WORKS = [
+    ["k", "millimom-milli-mas", 202612.3], ["k", "gogodive-ig-planning", 202612.2], ["k", "ksox-instagram", 202612.1],
+    ["k", "laserin-black-friday", 202611.23], ["k", "secrets-black-friday", 202611.16], ["k", "laserin-serinity", 202611.09], ["k", "millimom-black-milli-day", 202611.08],
+    ["k", "laserin-swim-week", 202610.27], ["k", "ksox-catalog", 202610], ["k", "millimom-ad-creative", 202606], ["k", "ksox-detail", 202605],
+    ["p", "roveton-bi-guidebook", 202603], ["p", "blue-lion-wanini-musical", 202601], ["k", "ksox-stocking-package", 202504], ["k", "atflee-lucky-festa", 202503],
+    ["p", "l7-myeongdong-retro-poster", 202502], ["k", "atflee-wally-edition", 202412],
+    ["p", "gommoong-character-brand", 202112], ["p", "kucream", 202000], ["p", "canard-bebe", 201999], ["p", "holy-moly-pizza", 201998], ["p", "k-yokai-village", 201997]
+  ].map(function (w) {
+    if (w[0] === "k") { var k = K.filter(function (x) { return x.slug === w[1]; })[0]; if (!k) return null;
+      return { href: "#k-" + k.slug, t: k.brand + " " + k.name, s: k.period.split(" — ")[0].slice(0, 7) + " · " + k.brand, img: k.thumb || (k.insta ? k.insta[0] : (k.feeds ? k.feeds[0].insta[0] : k.kv && k.kv.img)), d: w[2] }; }
+    var q = P.filter(function (x) { return x.slug === w[1]; })[0]; if (!q) return null;
+    var cl = clientOf(q);
+    return { href: "#p-" + q.slug, t: q.name, s: (cl && cl.slug !== "personal-projects" ? cl.name : "Personal Project") + " · " + q.tags[q.tags.length - 1], img: q.sq || q.thumb, d: w[2] };
+  }).filter(Boolean).sort(function (a, b) { return b.d - a.d; });
+  function awHTML(w) { return '<a class="aw__i" href="' + w.href + '"><div class="fw__m">' + mediaHTML(w.img, w.t) + '</div><span class="fw__t">' + w.t + '</span><span class="fw__s">' + w.s + "</span></a>"; }
+  $("#fwTrack").innerHTML = C.map(fwHTML).join("");
+  $("#awGrid").innerHTML = WORKS.slice(0, 9).map(awHTML).join("");
+  (function () {
+    var tr = $("#fwTrack"), n = C.length, bar = $("#fwBar"), cnt = $("#fwCnt"), pv = $("#fwPrev"), nx = $("#fwNext");
+    bar.innerHTML = C.map(function (x, i) { return "<i" + (i ? "" : ' class="on"') + "></i>"; }).join("");
+    function step() { var it = tr.querySelector(".fw__i"); return it ? it.getBoundingClientRect().width + 16 : 300; }
+    function upd() { var i = Math.min(n - 1, Math.round(tr.scrollLeft / step())), end = tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 4; if (end) i = n - 1;
+      cnt.innerHTML = "<b>" + String(i + 1).padStart(2, "0") + "</b> / " + String(n).padStart(2, "0");
+      [].forEach.call(bar.children, function (b, k) { b.classList.toggle("on", k === i); }); pv.disabled = tr.scrollLeft < 4; nx.disabled = end; }
+    pv.onclick = function () { tr.scrollBy({ left: -step(), behavior: "smooth" }); };
+    nx.onclick = function () { tr.scrollBy({ left: step(), behavior: "smooth" }); };
+    tr.addEventListener("scroll", upd, { passive: true }); window.addEventListener("resize", upd); upd();
+  })();
+  function renderWorks() {
+    $("#viewDetail").innerHTML = '<section class="detail-head"><a class="crumb" href="#allworks">← Home</a><h1 class="display">All Works</h1></section>' +
+      '<section class="aw wk" style="padding-top:24px"><div class="aw__grid">' + WORKS.map(awHTML).join("") + "</div></section>" + contactHTML();
+  }
+
   $("#homeContact").innerHTML = contactHTML();
   /* 방문자 표시 — 미리보기에서는 이 브라우저 기준으로만 셉니다. 배포 때 서버 집계로 교체 */
   var VISIT = (function () {
@@ -1667,6 +1734,7 @@ html { overflow-x: clip; }
     if (kc) { window.__wantTab = kr.slug; renderClient(kc); home.hidden = true; detail.hidden = false; window.scrollTo(0, 0); fit(); setMenu(false);
       setTimeout(function () { var tb = document.querySelector("#viewDetail .tb"); if (tb) window.scrollTo({ top: tb.getBoundingClientRect().top + window.scrollY, behavior: "smooth" }); }, 350); return; }
     if (kr) { renderCampaign(kr); home.hidden = true; detail.hidden = false; window.scrollTo(0, 0); fit(); setMenu(false); return; }
+    if (h === "works") { renderWorks(); home.hidden = true; detail.hidden = false; window.scrollTo(0, 0); fit(); setMenu(false); return; }
     var mc = /^c-(.+)$/.exec(h);
     var cr = mc && C.filter(function (x) { return x.slug === mc[1]; })[0];
     if (cr) {
