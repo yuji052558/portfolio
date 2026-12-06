@@ -152,6 +152,20 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .is-loading .hero__trail, .is-loading .hero__bottom { opacity: 0; }
 
 /* ===== 프로젝트 ===== */
+.lv { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center; max-width: 1100px; margin: 80px auto 0; padding: 0 24px; }
+.lv__txt h3 { font-family: var(--serif, "Playfair Display", serif); font-weight: 500; font-size: clamp(36px, 3.4vw, 54px); margin: 12px 0 14px; letter-spacing: -0.02em; }
+.lv__txt p { color: var(--mute); line-height: 1.7; max-width: 420px; }
+.lv__phone { width: 340px; height: 690px; border-radius: 46px; background: #111; padding: 11px; box-shadow: 0 50px 90px -30px rgba(0,0,0,.55); }
+.lv__scr { width: 100%; height: 100%; border-radius: 36px; overflow-y: auto; overflow-x: hidden; background: #fff; scrollbar-width: none; }
+.lv__scr::-webkit-scrollbar { display: none; }
+.lv__scr img { display: block; width: 100%; }
+.lv__a { position: relative; } .lv__snow { position: absolute; left: 0; top: 0; width: 100%; pointer-events: none; }
+.lv__b { background: linear-gradient(#FEFDF8, #fff); padding: 6px 0 14px; overflow: hidden; }
+.lv__tr { display: flex; gap: 10px; transition: transform .7s cubic-bezier(0.22, 1, 0.36, 1); }
+.lv__tr img { flex: none; width: 74% !important; border-radius: 8px; }
+.sqg__h { max-width: 1400px; margin: 80px auto 0; padding: 0 24px; } .sqg__h h3 { font-family: var(--serif, "Playfair Display", serif); font-weight: 500; font-size: clamp(32px, 3vw, 48px); margin: 0; }
+.sqg.tall { grid-template-columns: repeat(4, minmax(0, 1fr)); } .sqg.tall img { aspect-ratio: 722 / 1445; }
+@media (max-width: 800px) { .lv { grid-template-columns: 1fr; justify-items: center; } .lv__phone { width: 300px; height: 610px; } }
 .sqg { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; max-width: 1400px; margin: 40px auto 0; padding: 0 24px; }
 .sqg figure { margin: 0; } .sqg img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 8px; box-shadow: 0 18px 36px -26px rgba(0,0,0,.4); }
 @media (max-width: 800px) { .sqg { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
@@ -888,6 +902,15 @@ html { overflow-x: clip; }
       details: [{ name: "Detail Page", img: "images/ll-dp.jpg", w: 860, h: 12291 }],
       dpDesc: "포스터의 컬러와 그래픽을 그대로 이어받아 섹션마다 핑크·퍼플 톤 배경을 바꿔 가며, 긴 안내 정보도 티켓 카드와 표로 한눈에 읽히도록 정리했습니다.",
       dpRows: [["Size", "860 × 12291"], ["Sections", "전시 개요 · 티켓 · 특전 · 전시 콘텐츠 · 굿즈 · 관람 안내"]] },
+    { slug: "therea-holiday-week", client: "therea", brand: "Therea", name: "Pure Holiday Week 반응형 상세페이지", period: "2025.12", tone: "#EEF1E6", dot: "#4A5D23",
+      head: "테레아 ‘Pure Holiday Week’ 연말 특가 반응형 상세페이지",
+      ov: "테레아 연말 특가 ‘Pure Holiday Week’의 반응형 상세페이지를 외주로 작업했습니다. 상단 메인에서는 눈이 내리는 모션으로 연말 분위기를 살렸고, 하단 특가 상품 영역은 상품 배너 8종이 좌우로 넘어가는 슬라이드로 구성했습니다. 혜택, 고민별 추천, 특가 상품까지 한 흐름으로 이어지도록 설계했습니다.",
+      thumb: "images/tr-th.jpg", del: ["Responsive Detail Page", "Snow Motion", "Product Slide Banner"],
+      live: { a: "images/tr-a.jpg", c: "images/tr-c.jpg", cards: ["images/tr-b1.jpg", "images/tr-b2.jpg", "images/tr-b3.jpg", "images/tr-b4.jpg", "images/tr-b5.jpg", "images/tr-b6.jpg", "images/tr-b7.jpg", "images/tr-b8.jpg"], snowH: 0.37 },
+      details: [{ name: "Detail Page", img: "images/tr-dp.jpg", w: 373, h: 2576 }],
+      dpDesc: "정지 화면 기준 전체 구성입니다. 실제 페이지에서는 상단에 눈이 내리고, 특가 상품 배너가 자동으로 넘어갑니다.",
+      dpRows: [["Type", "반응형 상세페이지"], ["Motion", "메인 눈 내림 · 상품 배너 슬라이드"]],
+      sqgrid: ["images/tr-b1.jpg", "images/tr-b2.jpg", "images/tr-b3.jpg", "images/tr-b4.jpg", "images/tr-b5.jpg", "images/tr-b6.jpg", "images/tr-b7.jpg", "images/tr-b8.jpg"], sqTitle: "Product Banner" },
     { slug: "gogodive-ig-planning", client: "gogodive", brand: "Gogo Dive", name: "주간 인스타그램 기획 콘텐츠", period: "2026.09 — Present", tone: "#E1EFF2", flowTone: "#B9DCE6", dot: "#1F6F8B",
       head: "기획부터 디자인까지, 주간 인스타그램 콘텐츠",
       ov: "라세린, 시크릿스, 딥바이브, 인투더블루 네 브랜드의 인스타그램 피드를 매주 직접 기획하고 디자인하고 있습니다. 브랜드마다 이번 주차에 보여줄 제품을 정하고, 콘셉트와 기획의도, 장별 구성, 게시글 문구까지 함께 정리한 뒤 디자인 작업을 진행하고 있습니다.",
@@ -1062,6 +1085,14 @@ html { overflow-x: clip; }
       chapters: [{ name: "Love Live!", tone: "#FBE3EE", items: [] }],
       works: [], recipe: 2, pal: ["#E2508E", "#FBE3EE", "#8E5BB5", "#2B1B2E"], word: "Love Live!",
       ov: "러브라이브! 시리즈 15주년 기념 서울 전시회의 상세페이지를 외주로 작업했습니다. 전시 포스터와 콘셉트에 최대한 맞추어 디자인했습니다." },
+    { slug: "therea", tabs: true, name: "Therea", period: "One-off Project", status: "", role: "Responsive Detail Page Design",
+      head: "테레아 연말 특가 반응형 상세페이지", flowTone: "#D3DCC0",
+      flow: ["images/tr-th.jpg", "images/tr-b1.jpg", "images/tr-b2.jpg", "images/tr-b3.jpg", "images/tr-b4.jpg", "images/tr-b7.jpg", "images/tr-b8.jpg"],
+      phone: [{ img: "images/tr-th.jpg", t: "Pure Holiday Week", s: "Therea · 연말 특가" }, { img: "images/tr-b1.jpg", t: "Product Banner", s: "Therea · 2+1 세트" }],
+      spec: [["Client", "Therea"], ["Type", "Freelance"], ["Deliverables", "Responsive Detail Page · Banner"], ["Tools", "Photoshop · Figma"], ["Period", "2025.12"]],
+      chapters: [{ name: "Therea", tone: "#EEF1E6", items: [] }],
+      works: [], recipe: 2, pal: ["#4A5D23", "#EEF1E6", "#B7C79A", "#1E1E1E"], word: "Therea",
+      ov: "테레아 연말 특가 ‘Pure Holiday Week’의 반응형 상세페이지와 상품 배너를 외주로 작업했습니다." },
     { slug: "atflee", tabs: true, name: "Atflee", period: "2025.03 —", role: "Brand Content Design",
       works: [], recipe: 2, pal: ["#6BFF2F", "#0A0A0A", "#7DB93A", "#FFFFFF"], word: "Atflee",
       spec: [["Client", "Atflee"], ["Field", "Contents Design"], ["Deliverables", "Event Banner / SNS Contents"], ["Tools", "Photoshop · Illustrator"]],
@@ -1088,7 +1119,7 @@ html { overflow-x: clip; }
       works: ["gommoong-character-brand", "kucream", "canard-bebe", "holy-moly-pizza", "k-yokai-village"], recipe: 2, pal: ["#E8DCC8", "#C0392B", "#2E4A7A", "#1E1E1E"], word: "Personal", use: "gommoong-character-brand",
       ov: "클라이언트 업무 밖에서 직접 기획하고 만든 캐릭터 브랜드와 브랜딩·패키지 작업을 모았습니다." }
   ];
-  var CARD = { "lavikit": "images/lv-1.jpg", "lovelive": "images/ll-th.jpg", "lotte-hotels": "images/lt-card.jpg", "ksox": "images/ks-card.jpg", "millimom": "images/mm-card.jpg", "gogodive": "images/gg-card.jpg", "atflee": "images/af-card.jpg" };
+  var CARD = { "therea": "images/tr-th.jpg", "lavikit": "images/lv-1.jpg", "lovelive": "images/ll-th.jpg", "lotte-hotels": "images/lt-card.jpg", "ksox": "images/ks-card.jpg", "millimom": "images/mm-card.jpg", "gogodive": "images/gg-card.jpg", "atflee": "images/af-card.jpg" };
   C.forEach(function (c, k) {
     c.k = k;
     var u = c.use && P.filter(function (x) { return x.slug === c.use; })[0];
@@ -1107,6 +1138,7 @@ html { overflow-x: clip; }
       "ksox": { imgs: (c.flow || []), ph: c.phone || [] },
       "millimom": { imgs: [MM_HERO].concat(phOf(c, 5)), ph: [{ img: MM_AD1, t: "Ad Creative", s: "Millimom · 광고소재" }] },
       "gogodive": { imgs: (c.flow || []), ph: c.phone || [] },
+      "therea": { imgs: (c.flow || []), ph: c.phone || [] },
       "lovelive": { imgs: (c.flow || []), ph: c.phone || [] },
       "lavikit": { imgs: (c.flow || []), ph: c.phone || [] },
       "atflee": { imgs: [H_LUCKY].concat(phOf(c, 5)), ph: [{ img: H_LUCKY, t: "Lucky Festa", s: "Atflee · 이벤트 콘텐츠" }] },
@@ -1144,7 +1176,7 @@ html { overflow-x: clip; }
   }
 
   /* ---------- 홈 채우기 ---------- */
-  var FT = { "gogodive": LBF.ig[0], "millimom": "images/mm-dec-th.jpg", "ksox": "images/ks-exp1.jpg", "atflee": AF.ig, "lotte-hotels": "images/t-l7sq.jpg", "wanini-musical": "images/wn-poster.jpg", "roveton": "images/rv-hero.jpg", "personal-projects": "images/h-gommoong.jpg", "lavikit": "images/lv-1.jpg", "lovelive": "images/ll-th.jpg" };
+  var FT = { "gogodive": LBF.ig[0], "millimom": "images/mm-dec-th.jpg", "ksox": "images/ks-exp1.jpg", "atflee": AF.ig, "lotte-hotels": "images/t-l7sq.jpg", "wanini-musical": "images/wn-poster.jpg", "roveton": "images/rv-hero.jpg", "personal-projects": "images/h-gommoong.jpg", "lavikit": "images/lv-1.jpg", "lovelive": "images/ll-th.jpg", "therea": "images/tr-th.jpg" };
   function fwHTML(c) {
     return '<a class="fw__i" href="' + (c.project ? "#p-" + c.project : "#c-" + c.slug) + '"><div class="fw__m"><img loading="lazy" alt="' + c.name + '" src="' + (FT[c.slug] || c.img) + '"></div><span class="fw__t">' + c.name + '</span><span class="fw__s">' + c.period + " · " + c.role + "</span></a>";
   }
@@ -1154,7 +1186,7 @@ html { overflow-x: clip; }
     ["k", "lavikit-ad-creative", 202611.3], ["k", "laserin-black-friday", 202611.23], ["k", "secrets-black-friday", 202611.16], ["k", "laserin-serinity", 202611.09], ["k", "millimom-black-milli-day", 202611.08],
     ["k", "laserin-swim-week", 202610.27], ["k", "lovelive-exhibition", 202610.5], ["k", "ksox-catalog", 202610], ["k", "millimom-ad-creative", 202606], ["k", "ksox-detail", 202605],
     ["p", "roveton-bi-guidebook", 202603], ["p", "blue-lion-wanini-musical", 202601], ["k", "ksox-stocking-package", 202504], ["k", "atflee-lucky-festa", 202503],
-    ["p", "l7-myeongdong-retro-poster", 202502], ["k", "atflee-wally-edition", 202412],
+    ["p", "l7-myeongdong-retro-poster", 202502], ["k", "therea-holiday-week", 202512], ["k", "atflee-wally-edition", 202412],
     ["p", "gommoong-character-brand", 202112], ["p", "kucream", 202000], ["p", "canard-bebe", 201999], ["p", "holy-moly-pizza", 201998], ["p", "k-yokai-village", 201997]
   ].map(function (w) {
     if (w[0] === "k") { var k = K.filter(function (x) { return x.slug === w[1]; })[0]; if (!k) return null;
@@ -1336,6 +1368,26 @@ html { overflow-x: clip; }
   }
   function isVid(src) { return /^data:video|\.mp4$/.test(src); }
   function mediaHTML(src, alt) { return isVid(src) ? '<video src="' + src + '" muted loop playsinline autoplay preload="metadata"></video>' : '<img alt="' + (alt || "") + '" src="' + src + '">'; }
+  function liveHTML(k) {
+    var L = k.live;
+    return '<section class="lv"><div class="lv__txt"><div class="chap__no"><em style="--dot:' + k.dot + '">Live Preview</em><span>Motion</span></div><h3 class="rvt">Interactive Page</h3><p class="rvt">메인에는 눈이 내리고, 특가 상품 배너는 자동으로 넘어갑니다. 폰 화면 안에서 스크롤해 보세요.</p></div>' +
+      '<div class="lv__phone"><div class="lv__scr" data-live><div class="lv__a"><img alt="" src="' + L.a + '"><canvas class="lv__snow" style="height:' + L.snowH * 100 + '%"></canvas></div>' +
+      '<div class="lv__b"><div class="lv__tr">' + L.cards.map(function (c) { return '<img alt="" src="' + c + '">'; }).join("") + '</div></div><img alt="" src="' + L.c + '"></div></div></section>';
+  }
+  function initLive() {
+    [].forEach.call(document.querySelectorAll("#viewDetail [data-live]"), function (el) {
+      if (el.dataset.on) return; el.dataset.on = 1;
+      var cv = el.querySelector(".lv__snow"), cx = cv.getContext("2d"), fl = [], tr = el.querySelector(".lv__tr"), n = tr.children.length, i = 0;
+      function size() { cv.width = cv.clientWidth * 2; cv.height = cv.clientHeight * 2; }
+      size(); for (var j = 0; j < 70; j++) fl.push({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.6, v: 0.0008 + Math.random() * 0.0016, d: Math.random() * 6 });
+      (function loop() { if (!document.body.contains(el)) return; if (!cv.width) size(); cx.clearRect(0, 0, cv.width, cv.height); cx.fillStyle = "rgba(255,255,255,.9)";
+        fl.forEach(function (f) { f.y += f.v; f.d += 0.02; if (f.y > 1) { f.y = -0.02; f.x = Math.random(); } cx.beginPath(); cx.arc((f.x + Math.sin(f.d) * 0.01) * cv.width, f.y * cv.height, f.r * 2, 0, 7); cx.fill(); });
+        requestAnimationFrame(loop); })();
+      function go() { var w = tr.children[0].getBoundingClientRect().width + 10; tr.style.transform = "translateX(" + (-(i * w) + (el.clientWidth - w + 10) / 2) + "px)"; }
+      go(); var t = setInterval(function () { if (!document.body.contains(el)) return clearInterval(t); i = (i + 1) % n; go(); }, 2200);
+      window.addEventListener("resize", function () { size(); go(); });
+    });
+  }
   function planHTML(f) {
     var g = f.plan;
     return '<div class="plan rvt"><div class="plan__top"><span class="plan__b"><i style="background:' + g.dot + '"></i>' + f.brand + '</span><span class="plan__tag">기획 · 디자인</span></div>' +
@@ -1450,6 +1502,7 @@ html { overflow-x: clip; }
     if (k.kv || k.banner) h += '<div class="tp__hero">' + kvHTML(k) +
       (k.banner && k.banner.mo ? '<div class="tp__col"><div class="phone tp__ph" style="--sar:' + (k.banner.mw || 600) + " / " + (k.banner.mh || 1000) + '"><div class="phone__s"><img alt="모바일 배너" src="' + k.banner.mo + '">' + (pop.length ? '<div class="dim"></div><div class="pop' + (pop.length > 2 ? " cyc" : "") + '">' + (pop.length > 2 ? pop.map(function (src, i) { return '<img alt="팝업 ' + (i + 1) + '"' + (i ? "" : ' class="on"') + ' src="' + src + '">'; }).join("") : '<img alt="팝업" src="' + pop[pop.length - 1] + '">') + "</div>" : "") + '</div></div><span class="tp__cap">Mobile' + (pop.length ? " · Popup" : "") + "</span></div>" : "") +
       (ev ? '<div class="tp__col"><div class="tp__ev' + (ev.h / ev.w > 2 ? " scroll" : "") + '" style="aspect-ratio:' + (ev.h / ev.w > 2 ? "0.56" : ev.w + " / " + ev.h) + '"><img alt="이벤트 페이지" src="' + ev.img + '"></div><span class="tp__cap">Event Page</span></div>' : "") + "</div>";
+    if (k.live) h += liveHTML(k);
     if (k.details) {
       var d0 = k.details[0];
       h += dpHTML({ name: "Detail Page", desc: (k.dpDesc || "제품 상세페이지입니다. 캐릭터 협업 포인트와 증정품, 제품 라인업까지 한 흐름으로 구성했습니다.") + (k.details.length > 1 ? '<span class="dpsw">' + k.details.map(function (d, i) { return '<button data-src="' + i + '"' + (i ? "" : ' class="on"') + ">" + d.name + "</button>"; }).join("") + "</span>" : ""), rows: k.dpRows || [["Size", d0.w + " × " + d0.h]], long: d0.img, lw: d0.w, lh: d0.h },
@@ -1459,7 +1512,7 @@ html { overflow-x: clip; }
       (k.tiles ? '<div class="pk__tiles">' + k.tiles.map(function (src, i) { var cap = [null, k.pack[0], k.pack[1], k.pack[2], k.pack[3]][i];
         return '<figure class="rvt' + (i ? "" : " wide") + '" style="--d:' + (i % 2) * 0.08 + 's"><img loading="lazy" alt="' + (cap ? cap.cap : "Package") + '" src="' + src + '">' + (cap ? "<figcaption><b>" + cap.cap + "</b>" + cap.d + "</figcaption>" : "") + "</figure>"; }).join("") + "</div>" : '<div class="pk__grid' + (k.packCols === 2 ? " c2" : "") + '">' + k.pack.map(function (x, i) { return '<figure class="rvt' + (i ? "" : " big") + '" style="--d:' + (i % 3) * 0.08 + 's"><img loading="lazy" alt="' + x.cap + '" src="' + x.img + '"><figcaption><b>' + x.cap + "</b>" + x.d + "</figcaption></figure>"; }).join("") + "</div>") + "</section>";
     if (k.subs) h += '<div class="tp__subs">' + k.subs.map(function (x) { return '<figure class="rvt"><img loading="lazy" alt="' + x.cap + '" src="' + x.img + '"><figcaption>' + x.cap + "</figcaption></figure>"; }).join("") + "</div>";
-    if (k.sqgrid) h += '<section class="sqg">' + k.sqgrid.map(function (src, i) { return '<figure class="rvt" style="--d:' + (i % 5) * 0.05 + 's"><img loading="lazy" alt="' + k.name + " " + (i + 1) + '" src="' + src + '"></figure>'; }).join("") + "</section>";
+    if (k.sqgrid) h += (k.sqTitle ? '<div class="sqg__h"><h3 class="rvt">' + k.sqTitle + "</h3></div>" : "") + '<section class="sqg' + (k.sqTitle ? " tall" : "") + '">' + k.sqgrid.map(function (src, i) { return '<figure class="rvt" style="--d:' + (i % 5) * 0.05 + 's"><img loading="lazy" alt="' + k.name + " " + (i + 1) + '" src="' + src + '"></figure>'; }).join("") + "</section>";
     if (k.gal) h += '<section class="pg">' + k.gal.map(function (g, i) { return '<figure class="rvt' + (g.port ? " port" : "") + '"><img loading="' + (i ? "lazy" : "eager") + '" alt="' + k.name + " " + (i + 1) + '" src="' + g.src + '"></figure>'; }).join("") + "</section>";
     if (k.ads) h += adsHTML(k);
     if (k.feeds) h += '<section class="igs">' + feedsHTML(k) + "</section>";
@@ -1473,7 +1526,7 @@ html { overflow-x: clip; }
       var k = K.filter(function (x) { return x.slug === slug; })[0];
       btns.forEach(function (b) { b.classList.toggle("on", b.dataset.k === slug); });
       panel.innerHTML = panelHTML(k);
-      window.__scUpdate = null; initShowcase(); initKV(k); initDetailMotion(); initIG(); initAds(panel);
+      window.__scUpdate = null; initShowcase(); initKV(k); initDetailMotion(); initIG(); initAds(panel); initLive();
       clearInterval(window.__popCyc);
       var cyc = [].slice.call(panel.querySelectorAll(".pop.cyc img")), ci = 0;
       if (cyc.length) window.__popCyc = setInterval(function () { if (!document.body.contains(cyc[0])) return clearInterval(window.__popCyc); cyc[ci].classList.remove("on"); ci = (ci + 1) % cyc.length; cyc[ci].classList.add("on"); }, 2200);
