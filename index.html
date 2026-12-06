@@ -336,6 +336,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .wall__scr .im { width: 100%; display: block; aspect-ratio: 4 / 5; object-fit: cover; transform: scale(1.04); transition: transform 2.6s cubic-bezier(0.22, 1, 0.36, 1); }
 .wall__scr > div.on .im { transform: none; }
 .wall__scr .nx { width: 100%; display: block; aspect-ratio: 4 / 5; object-fit: cover; margin-top: 6px; }
+.wall.nat .wall__col img, .wall.nat .wall__scr .im, .wall.nat .wall__scr .nx { aspect-ratio: auto; height: auto; object-fit: contain; }
+.wall.nat .wall__scr .im { transform: none; }
 .wall__tab { position: absolute; left: 0; right: 0; bottom: 0; height: 52px; background: #fff; border-top: 1px solid #eee; display: flex; justify-content: space-around; align-items: center; padding-bottom: 6px; z-index: 2; }
 .wall__tab i { width: 18px; height: 18px; border: 1.6px solid #9a9a9a; border-radius: 5px; }
 .wall__tab i:first-child { border-color: #111; border-radius: 3px 3px 5px 5px; }
@@ -922,7 +924,7 @@ html { overflow-x: clip; }
           rows: [["Role", "기획 · 디자인"], ["Tool", "Photoshop · Illustrator"]], long: null }
       ], recipe: 0, pal: ["#F2A7A0", "#FFF4EA", "#6C8EBF", "#2B2B2B"], word: "Millimom",
       ov: "2026년 1월부터 함께하고 있는 고객사입니다. 브랜드 콘텐츠 디자인을 맡아 진행하고 있습니다." },
-    { slug: "ksox", tabs: true, name: "K'sox", period: "2024.05 — Present", status: "Ongoing", role: "Brand Content Design",
+    { slug: "ksox", tabs: true, nat: true, name: "K'sox", period: "2024.05 — Present", status: "Ongoing", role: "Brand Content Design",
       head: "케이싹", flowTone: "#BCD0F0",
       flow: ["images/ks-dec.jpg", "images/ks-exp1.jpg", "images/ks-may.jpg", "images/ks-hw.jpg", "images/ks-aug.jpg", "images/ks-summer.jpg", "images/ks-sep.jpg", "images/ks-exp2.jpg", "images/ks-nov.jpg"],
       phone: [{ img: "images/ks-dec.jpg", t: "12월 배송안내", s: "K'sox · 휴무 공지" }, { img: "images/ks-hw.jpg", t: "할로윈 이벤트", s: "K'sox · 2026 이벤트" }, { img: "images/ks-summer.jpg", t: "여름 한정 이벤트", s: "K'sox · 무조건 3켤레" }, { img: "images/ks-exp1.jpg", t: "양말 체험단 모집", s: "K'sox · 체험단" }, { img: "images/ks-nov.jpg", t: "11월 배송안내", s: "K'sox · 휴무 공지" }],
@@ -1073,10 +1075,10 @@ html { overflow-x: clip; }
     return '<section class="sum"><div class="sum__l">Overview</div><div class="sum__r">' + (head ? '<h3 class="rvt">' + head + "</h3>" : "") + '<p class="rvt" style="--d:.08s">' + ov + "</p>" +
       '<dl class="sum__spec rvt" style="--d:.16s">' + rows.map(function (m) { return "<div><dt>" + m[0] + "</dt><dd>" + m[1] + "</dd></div>"; }).join("") + "</dl></div></section>";
   }
-  function wallHTML(imgs, tone, phoneImgs) {
+  function wallHTML(imgs, tone, phoneImgs, nat) {
     var cols = [], N = 9;
     for (var c = 0; c < N; c++) { var col = []; for (var i = 0; i < 6; i++) col.push(imgs[(c * 2 + i * 3) % imgs.length]); cols.push(col); }
-    return '<section class="wall" style="--tone:' + (tone || "#F1EBE3") + '"><div class="wall__cols">' + cols.map(function (col, c) {
+    return '<section class="wall' + (nat ? " nat" : "") + '" style="--tone:' + (tone || "#F1EBE3") + '"><div class="wall__cols">' + cols.map(function (col, c) {
       var one = col.map(function (src) { return '<img alt="" src="' + src + '">'; }).join("");
       return '<div class="wall__col" data-v="' + (c % 2 ? 1 : -1) + '">' + one + one + "</div>";
     }).join("") + '</div><div class="wall__phone"><div class="wall__scr">' + phoneImgs.map(function (o, i) { var nx = phoneImgs[(i + 1) % phoneImgs.length]; return "<div" + (i ? "" : ' class="on"') + '><div class="hd"><b>' + o.t + "</b><small>" + o.s + '</small></div><img class="im" alt="' + o.t + '" src="' + o.img + '"><img class="nx" alt="" src="' + nx.img + '"></div>'; }).join("") + '<nav class="wall__tab"><i></i><i></i><i></i><i></i><i></i></nav>' + "</div></div></section>";
@@ -1402,7 +1404,7 @@ html { overflow-x: clip; }
     $("#viewDetail").innerHTML =
       '<section class="detail-head"><a class="crumb" href="#projects">← Featured Work</a><h1 class="display">' + c.name + "</h1>" +
       (c.flow || c.wall ? "</section>" : '<div class="detail-hero"><img alt="' + c.name + '" src="' + c.cover + '"></div></section>') +
-      (c.chapters ? sumHTML(c.head, c.ov, c.spec.concat([["Role", c.role]])) + (c.tabs ? wallHTML(c.flow, c.flowTone || c.chapters[0].tone, c.phone) + tabsHTML(c) : (c.flow ? wallHTML(c.flow, c.flowTone || c.chapters[0].tone, c.phone || c.flow.map(function (x) { return { img: x, t: c.name, s: "" }; })) : (c.wall ? wallHTML(contOf(c).imgs, c.flowTone || c.chapters[0].tone, contOf(c).ph) : "")) + showcaseHTML(c)) :
+      (c.chapters ? sumHTML(c.head, c.ov, c.spec.concat([["Role", c.role]])) + (c.tabs ? wallHTML(c.flow, c.flowTone || c.chapters[0].tone, c.phone, c.nat) + tabsHTML(c) : (c.flow ? wallHTML(c.flow, c.flowTone || c.chapters[0].tone, c.phone || c.flow.map(function (x) { return { img: x, t: c.name, s: "" }; })) : (c.wall ? wallHTML(contOf(c).imgs, c.flowTone || c.chapters[0].tone, contOf(c).ph) : "")) + showcaseHTML(c)) :
       '<section class="detail-info"><dl>' + meta.map(function (m) { return "<div><dt>" + m[0] + "</dt><dd>" + m[1] + "</dd></div>"; }).join("") + "</dl>" +
       '<div class="ov"><span>Overview</span><p>' + c.ov + "</p></div></section>" + (c.wall ? wallHTML(contOf(c).imgs, c.flowTone || c.pal[1], contOf(c).ph) : "")) +
       (c.chapters ? "" : '<section class="others cworks"><h2 class="display">Works</h2>' +
