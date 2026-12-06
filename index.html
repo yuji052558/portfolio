@@ -74,7 +74,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 }
 .loader.done { opacity: 0; visibility: hidden; }
 .loader__box { width: clamp(240px, 20vw, 360px); }
-.loader__img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; background: #e9e5de; }
+.loader__img { width: 100%; aspect-ratio: 2 / 1; object-fit: contain; background: #e9e5de; }
 .loader__bar { display: flex; align-items: center; gap: 12px; margin-top: 10px; font-size: 11px; font-weight: 500; text-transform: uppercase; }
 .loader__bar i { flex: 1; height: 1px; background: rgba(15, 15, 15, 0.18); position: relative; }
 .loader__bar u { position: absolute; left: 0; top: 0; bottom: 0; background: var(--fg); width: 0; text-decoration: none; }
@@ -1934,7 +1934,7 @@ html { overflow-x: clip; }
   body.classList.add("is-loading");
   body.classList.add("lock");
   var lImg = $("#loaderImg"), lBar = $("#loaderBar"), lPct = $("#loaderPct"), loader = $("#loader");
-  var thumbs = C.map(function (c) { return c.img; }), ti = 0;
+  var thumbs = ["images/lbf-pc.jpg", "images/bf-pc.jpg", "images/sw-pc.jpg", "images/mbf-pc.jpg", "images/af-pc.jpg", "images/t-l7.jpg", "images/wn-card.jpg"], ti = 0;
   lImg.src = thumbs[0];
   function finishLoad() {
     loading = false;
