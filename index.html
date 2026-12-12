@@ -855,7 +855,7 @@ html { overflow-x: clip; }
   function artP(p, ratio, v) { return art(p.recipe, ratio, v, p.pal, p.word); }
   var THUMBS = {
     "roveton-bi-guidebook": "images/rv-thumb.jpg",
-    "l7-myeongdong-retro-poster": "images/t-l7.jpg",
+    "l7-myeongdong-retro-poster": "images/t-l7.jpg?v=2",
     "lotte-christmas-welcome-card": "images/t-ltwc.jpg",
     "canard-bebe": "images/t-canard.jpg?v=2",
     "gommoong-character-brand": "images/t-gommoong.jpg",
@@ -864,8 +864,8 @@ html { overflow-x: clip; }
     "k-yokai-village": "images/t-kyokai.jpg?v=2",
     "blue-lion-wanini-musical": "images/wn-card.jpg"
   };
-  var SQ = { "lotte-christmas-welcome-card": "images/t-ltwc-sq.jpg", "roveton-bi-guidebook": "images/rv-hero.jpg", "l7-myeongdong-retro-poster": "images/t-l7sq.jpg" };
-  var COVER = { "lotte-christmas-welcome-card": "images/t-ltwc.jpg", "gommoong-character-brand": "images/gm-1.jpg", "canard-bebe": "images/cb-1.jpg", "holy-moly-pizza": "images/hm-1.jpg", "k-yokai-village": "images/ky-1.jpg", "kucream": "images/kc-1.jpg", "blue-lion-wanini-musical": "images/wn-cover.jpg", "roveton-bi-guidebook": "images/rv-cover.jpg", "l7-myeongdong-retro-poster": "images/t-l7wide.jpg" };
+  var SQ = { "lotte-christmas-welcome-card": "images/t-ltwc-sq.jpg", "roveton-bi-guidebook": "images/rv-hero.jpg", "l7-myeongdong-retro-poster": "images/t-l7sq.jpg?v=2" };
+  var COVER = { "lotte-christmas-welcome-card": "images/t-ltwc.jpg", "gommoong-character-brand": "images/gm-1.jpg", "canard-bebe": "images/cb-1.jpg", "holy-moly-pizza": "images/hm-1.jpg", "k-yokai-village": "images/ky-1.jpg", "kucream": "images/kc-1.jpg", "blue-lion-wanini-musical": "images/wn-cover.jpg", "roveton-bi-guidebook": "images/rv-cover.jpg", "l7-myeongdong-retro-poster": "images/t-l7wide.jpg?v=2" };
   var GALLERY = {
     "canard-bebe": [{ w: "images/cb-2.jpg" }, { w: "images/cb-3.jpg" }, { w: "images/cb-4.jpg" }, { w: "images/cb-5.jpg" }, { w: "images/cb-6.jpg" }, { w: "images/cb-7.jpg" }, { w: "images/cb-8.jpg" }],
     "holy-moly-pizza": [{ w: "images/hm-2.jpg" }, { w: "images/hm-3.jpg" }, { w: "images/hm-4.jpg" }, { w: "images/hm-5.jpg" }, { w: "images/hm-6.jpg" }, { w: "images/hm-7.jpg" }, { w: "images/hm-8.jpg" }, { w: "images/hm-9.jpg" }, { w: "images/hm-10.jpg" }, { w: "images/hm-11.jpg" }],
@@ -1212,7 +1212,7 @@ html { overflow-x: clip; }
   }
 
   /* ---------- 홈 채우기 ---------- */
-  var FT = { "gogodive": LBF.ig[0], "millimom": "images/mm-dec-th.jpg", "ksox": "images/ks-exp1.jpg", "atflee": AF.ig, "lotte-hotels": "images/t-l7sq.jpg", "wanini-musical": "images/wn-poster.jpg", "roveton": "images/rv-hero.jpg", "personal-projects": "images/h-gommoong.jpg", "lavikit": "images/lv-1.jpg", "lovelive": "images/ll-th.jpg", "therea": "images/tr-th.jpg", "suncloud": "images/sc-th.jpg" };
+  var FT = { "gogodive": LBF.ig[0], "millimom": "images/mm-dec-th.jpg", "ksox": "images/ks-exp1.jpg", "atflee": AF.ig, "lotte-hotels": "images/t-l7sq.jpg?v=2", "wanini-musical": "images/wn-poster.jpg", "roveton": "images/rv-hero.jpg", "personal-projects": "images/h-gommoong.jpg", "lavikit": "images/lv-1.jpg", "lovelive": "images/ll-th.jpg", "therea": "images/tr-th.jpg", "suncloud": "images/sc-th.jpg" };
   function fwHTML(c) {
     return '<a class="fw__i" href="' + (c.project ? "#p-" + c.project : "#c-" + c.slug) + '"><div class="fw__m"><img loading="lazy" alt="' + c.name + '" src="' + (FT[c.slug] || c.img) + '"></div><span class="fw__t">' + c.name + '</span><span class="fw__s">' + c.period + " · " + c.role + "</span></a>";
   }
@@ -1952,7 +1952,7 @@ html { overflow-x: clip; }
   body.classList.add("is-loading");
   body.classList.add("lock");
   var lImg = $("#loaderImg"), lBar = $("#loaderBar"), lPct = $("#loaderPct"), loader = $("#loader");
-  var thumbs = ["images/lbf-pc.jpg", "images/bf-pc.jpg", "images/sw-pc.jpg", "images/mbf-pc.jpg", "images/af-pc.jpg", "images/t-l7.jpg", "images/wn-card.jpg"], ti = 0;
+  var thumbs = ["images/lbf-pc.jpg", "images/bf-pc.jpg", "images/sw-pc.jpg", "images/mbf-pc.jpg", "images/af-pc.jpg", "images/t-l7.jpg?v=2", "images/wn-card.jpg"], ti = 0;
   lImg.src = thumbs[0];
   function finishLoad() {
     loading = false;
