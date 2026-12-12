@@ -671,6 +671,29 @@ html { overflow-x: clip; }
   *, *::before, *::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; }
   .marq__row > div, .detail-hero img { animation: none !important; }
 }
+.igf { max-width: 1040px; margin: 56px auto 0; padding: 0 24px; }
+.igf__card { background: #fff; border-radius: 18px; box-shadow: 0 40px 80px -50px rgba(0,0,0,.35); padding: 48px 0 0; overflow: hidden; border: 1px solid rgba(15,15,15,.06); }
+.igf__hd { display: flex; gap: 64px; align-items: center; max-width: 760px; margin: 0 auto; padding: 0 32px; }
+.igf__av { width: 150px; height: 150px; border-radius: 50%; border: 1px solid #e3e3e3; flex: none; display: grid; place-items: center; font-weight: 300; font-size: 26px; letter-spacing: .32em; padding-left: .32em; color: #222; background: #fff; }
+.igf__id { min-width: 0; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.45; color: #111; }
+.igf__nm { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.igf__st b { font-weight: 600; } .igf__cat { color: #737373; font-size: 13px; }
+.igf__btn { display: flex; gap: 8px; max-width: 760px; margin: 26px auto 0; padding: 0 32px; }
+.igf__btn span { flex: 1; text-align: center; padding: 10px 0; border-radius: 10px; background: #efefef; font-size: 14px; font-weight: 600; color: #111; }
+.igf__btn span:first-child { background: #4a5df9; color: #fff; }
+.igf__hl { display: flex; gap: 28px; max-width: 760px; margin: 34px auto 0; padding: 0 32px; }
+.igf__hl figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: #111; }
+.igf__hl img { width: 78px; height: 78px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; box-shadow: 0 0 0 1px #dbdbdb; }
+.igf__tab { display: flex; justify-content: center; margin-top: 36px; border-top: 1px solid #ececec; }
+.igf__tab span { display: flex; align-items: center; gap: 6px; padding: 14px 0; border-top: 1px solid #111; margin-top: -1px; font-size: 12px; font-weight: 600; letter-spacing: .08em; }
+.igf__g { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; }
+.igf__g button { display: block; padding: 0; border: 0; background: #f2f2f2; aspect-ratio: 3 / 4; overflow: hidden; cursor: zoom-in; }
+.igf__g img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease), filter .3s; }
+.igf__g button:hover img { transform: scale(1.03); filter: brightness(.92); }
+.igf__cap { margin: 18px 0 0; text-align: center; font-size: 13px; color: var(--mute); }
+.iglb { position: fixed; inset: 0; z-index: 9999; background: rgba(10,10,10,.82); display: grid; place-items: center; cursor: zoom-out; opacity: 0; transition: opacity .25s; }
+.iglb.on { opacity: 1; } .iglb img { max-width: min(92vw, 620px); max-height: 90vh; border-radius: 6px; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+@media (max-width: 800px) { .igf { padding: 0 12px; } .igf__card { padding-top: 28px; } .igf__hd { gap: 22px; padding: 0 18px; } .igf__av { width: 86px; height: 86px; font-size: 14px; } .igf__nm { font-size: 18px; } .igf__btn, .igf__hl { padding: 0 18px; } .igf__hl { gap: 16px; overflow-x: auto; } .igf__hl img { width: 62px; height: 62px; } .igf__g { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; } }
 </style>
 
 <div class="grain" aria-hidden="true"></div>
@@ -1047,13 +1070,11 @@ html { overflow-x: clip; }
       head: "주얼리 브랜드 허라디 인스타그램 리뉴얼",
       ov: "주얼리 브랜드 허라디의 인스타그램 리뉴얼을 맡아 작업했습니다. 제품 이미지만 전달받아 피드 구성과 콘셉트, 문구 배치까지 직접 기획했고, 종이 질감과 필기체, 자연 이미지로 ‘Minimal form, refined detail’이라는 브랜드 톤이 피드 전체에 이어지도록 정리했습니다.",
       thumb: "images/hr-5.jpg",
-      feeds: [
-        { label: "Brand Mood", insta: ["images/hr-1.jpg", "images/hr-2.jpg", "images/hr-3.jpg", "images/hr-4.jpg", "images/hr-5.jpg"], post: { account: "heradi_official", caption: "브랜드 슬로건과 무드 이미지로 피드의 첫인상을 정리한 시리즈입니다. 종이 질감과 필기체, 얇은 라인으로 조용하고 정돈된 분위기를 맞췄습니다." } },
-        { label: "HA Collection", insta: ["images/hr-6.jpg", "images/hr-7.jpg", "images/hr-8.jpg", "images/hr-9.jpg", "images/hr-10.jpg"], post: { account: "heradi_official", caption: "HA 컬렉션 제품과 화보를 소개한 시리즈입니다. 폴라로이드, 꽃, 여백을 활용해 제품 컷과 화보가 자연스럽게 이어지도록 구성했습니다." } },
-        { label: "Nature's Precious Gift", insta: ["images/hr-11.jpg", "images/hr-12.jpg"], post: { account: "heradi_official", caption: "‘Nature’s precious gift’라는 브랜드 메시지를 담은 무드 피드입니다. 바람과 종이 소재로 브랜드 소개 문구를 가볍게 보여줬습니다." } },
-        { label: "Essential", insta: ["images/hr-13.jpg", "images/hr-14.jpg", "images/hr-15.jpg"], post: { account: "heradi_official", caption: "편지 봉투와 종이 띠, 마스킹 테이프 같은 소재로 로고와 제품을 소개한 시리즈입니다." } },
-        { label: "Wave", insta: ["images/hr-16.jpg"], post: { account: "heradi_official", caption: "물결 이미지 위에 로고만 올려, 피드 사이에서 쉬어 가는 컷으로 구성했습니다." } }
-      ] },
+      del: ["Instagram"],
+      igprof: { account: "heradi_official", av: "heradi", name: "heradi 허라디주얼리", cat: "브랜드", bio: ["Naturalism Elegance Jewelry based in Seoul", "Find your most authentic moments."],
+        hl: [{ t: "BREEZE", img: "images/hr-11.jpg" }, { t: "WAVE", img: "images/hr-16.jpg", pos: "70% 50%" }, { t: "Essential", img: "images/hr-13.jpg", pos: "50% 72%" }, { t: "GROUND", img: "images/hr-4.jpg", pos: "50% 30%" }],
+        posts: ["images/hr-1.jpg", "images/hr-2.jpg", "images/hr-3.jpg", "images/hr-4.jpg", "images/hr-5.jpg", "images/hr-6.jpg", "images/hr-7.jpg", "images/hr-8.jpg", "images/hr-9.jpg", "images/hr-10.jpg", "images/hr-11.jpg", "images/hr-12.jpg", "images/hr-13.jpg", "images/hr-14.jpg", "images/hr-15.jpg", "images/hr-16.jpg"],
+        cap: "직접 구성한 게시물 16개 · 게시물을 누르면 크게 볼 수 있어요" } },
     { slug: "ksox-instagram", client: "ksox", brand: "K'sox", name: "Instagram Contents", period: "2026.05 — 2026.12", tone: "#E4ECF8", flowTone: "#BCD0F0", dot: "#1F3FBF",
       head: "케이싹 인스타그램 콘텐츠",
       ov: "케이싹 공식 인스타그램에 게시된 콘텐츠입니다. 매달 돌아오는 휴무·배송 안내는 같은 달력 구성을 유지하면서 계절 소재와 컬러를 바꿔 시즌감을 살렸고, 할로윈 이벤트와 여름 한정 이벤트, 양말 체험단 모집 콘텐츠도 함께 작업했습니다.",
@@ -1586,10 +1607,26 @@ html { overflow-x: clip; }
     if (k.sqgrid) h += (k.sqTitle ? '<div class="sqg__h"><h3 class="rvt">' + k.sqTitle + "</h3></div>" : "") + '<section class="sqg' + (k.sqTitle ? " tall" : "") + '">' + k.sqgrid.map(function (src, i) { return '<figure class="rvt" style="--d:' + (i % 5) * 0.05 + 's"><img loading="lazy" alt="' + k.name + " " + (i + 1) + '" src="' + src + '"></figure>'; }).join("") + "</section>";
     if (k.gal) h += '<section class="pg">' + k.gal.map(function (g, i) { return '<figure class="rvt' + (g.port ? " port" : "") + '"><img loading="' + (i ? "lazy" : "eager") + '" alt="' + k.name + " " + (i + 1) + '" src="' + g.src + '"></figure>'; }).join("") + "</section>";
     if (k.ads) h += adsHTML(k);
+    if (k.igprof) h += profHTML(k);
     if (k.feeds) h += '<section class="igs">' + feedsHTML(k) + "</section>";
     else if (k.insta) h += '<section class="igs">' + igHTML(k) + "</section>";
     return h;
   }
+  function profHTML(k) {
+    var p = k.igprof;
+    return '<section class="igf rvt"><div class="igf__card"><div class="igf__hd"><div class="igf__av">' + p.av + '</div><div class="igf__id"><span class="igf__nm">' + p.account + '</span><span>' + p.name + '</span><span class="igf__st">게시물 <b>' + p.posts.length + '</b></span><span class="igf__cat">' + p.cat + '</span><span>' + p.bio.join("<br>") + "</span></div></div>" +
+      '<div class="igf__btn" aria-hidden="true"><span>팔로우</span><span>메시지 보내기</span></div>' +
+      '<div class="igf__hl">' + p.hl.map(function (h) { return '<figure><img loading="lazy" alt="" src="' + h.img + '"' + (h.pos ? ' style="object-position:' + h.pos + '"' : "") + "><figcaption>" + h.t + "</figcaption></figure>"; }).join("") + "</div>" +
+      '<div class="igf__tab"><span><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><rect x="0" y="0" width="3.2" height="3.2"/><rect x="4.4" y="0" width="3.2" height="3.2"/><rect x="8.8" y="0" width="3.2" height="3.2"/><rect x="0" y="4.4" width="3.2" height="3.2"/><rect x="4.4" y="4.4" width="3.2" height="3.2"/><rect x="8.8" y="4.4" width="3.2" height="3.2"/><rect x="0" y="8.8" width="3.2" height="3.2"/><rect x="4.4" y="8.8" width="3.2" height="3.2"/><rect x="8.8" y="8.8" width="3.2" height="3.2"/></svg>POSTS</span></div>' +
+      '<div class="igf__g">' + p.posts.map(function (src, i) { return '<button type="button" data-iglb="' + src + '" aria-label="게시물 ' + (i + 1) + ' 크게 보기"><img loading="lazy" alt="' + k.brand + " 게시물 " + (i + 1) + '" src="' + src + '"></button>'; }).join("") + "</div></div>" +
+      (p.cap ? '<p class="igf__cap">' + p.cap + "</p>" : "") + "</section>";
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-iglb]"); if (!b) return;
+    var o = document.createElement("div"); o.className = "iglb"; o.innerHTML = '<img alt="" src="' + b.getAttribute("data-iglb") + '">';
+    o.onclick = function () { o.classList.remove("on"); setTimeout(function () { o.remove(); }, 250); };
+    document.body.appendChild(o); requestAnimationFrame(function () { o.classList.add("on"); });
+  });
   function initTabs() {
     var tb = document.querySelector("#viewDetail [data-tabs]"); if (!tb) return;
     var panel = tb.querySelector(".tb__panel"), btns = [].slice.call(tb.querySelectorAll(".tb__t"));
